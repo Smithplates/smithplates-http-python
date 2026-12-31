@@ -1,0 +1,171 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#ContentApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#CreateContent"
+        },
+        {
+          "target": "example#GetContent"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {}
+      }
+    },
+    "example#ContentOutput": {
+      "type": "structure",
+      "members": {
+        "contentId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "title": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "authorAddress": {
+          "target": "example#PostalAddress",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "attachment": {
+          "target": "example#MediaAttachment",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#CreateContent": {
+      "type": "operation",
+      "input": {
+        "target": "example#CreateContentInput"
+      },
+      "output": {
+        "target": "example#ContentOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/content",
+          "code": 201
+        },
+        "smithy.api#tags": [
+          "content"
+        ]
+      }
+    },
+    "example#CreateContentInput": {
+      "type": "structure",
+      "members": {
+        "title": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "authorAddress": {
+          "target": "example#PostalAddress",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "attachment": {
+          "target": "example#MediaAttachment",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#GetContent": {
+      "type": "operation",
+      "input": {
+        "target": "example#GetContentInput"
+      },
+      "output": {
+        "target": "example#ContentOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/content/{contentId}",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "content"
+        ]
+      }
+    },
+    "example#GetContentInput": {
+      "type": "structure",
+      "members": {
+        "contentId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ImageAsset": {
+      "type": "structure",
+      "members": {
+        "url": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "width": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#MediaAttachment": {
+      "type": "union",
+      "members": {
+        "caption": {
+          "target": "smithy.api#String"
+        },
+        "image": {
+          "target": "example#ImageAsset"
+        },
+        "archivedAt": {
+          "target": "smithy.api#Timestamp"
+        }
+      }
+    },
+    "example#PostalAddress": {
+      "type": "structure",
+      "members": {
+        "street": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "city": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}

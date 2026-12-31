@@ -1,0 +1,226 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#CreateWidget": {
+      "type": "operation",
+      "input": {
+        "target": "example#CreateWidgetInput"
+      },
+      "output": {
+        "target": "example#CreateWidgetOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/widgets",
+          "code": 201
+        },
+        "smithy.api#tags": [
+          "widgets"
+        ]
+      }
+    },
+    "example#CreateWidgetInput": {
+      "type": "structure",
+      "members": {
+        "body": {
+          "target": "example#WidgetCreateRequest",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#nestedProperties": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#CreateWidgetOutput": {
+      "type": "structure",
+      "members": {
+        "body": {
+          "target": "example#WidgetSummary",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#nestedProperties": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#EchoResult": {
+      "type": "operation",
+      "input": {
+        "target": "example#_SmithplatesRequest"
+      },
+      "output": {
+        "target": "example#_SmithplatesRequest"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/result",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "widgets"
+        ]
+      }
+    },
+    "example#GetResult": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#_SmithplatesRequest"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/result",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "widgets"
+        ]
+      }
+    },
+    "example#GetWidget": {
+      "type": "operation",
+      "input": {
+        "target": "example#GetWidgetInput"
+      },
+      "output": {
+        "target": "example#GetWidgetOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/widgets/{widgetId}",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "widgets"
+        ]
+      }
+    },
+    "example#GetWidgetInput": {
+      "type": "structure",
+      "members": {
+        "widgetId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#GetWidgetOutput": {
+      "type": "structure",
+      "members": {
+        "body": {
+          "target": "example#WidgetSummary",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#nestedProperties": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#WidgetApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#CreateWidget"
+        },
+        {
+          "target": "example#EchoResult"
+        },
+        {
+          "target": "example#GetResult"
+        },
+        {
+          "target": "example#GetWidget"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {},
+        "smithy.api#documentation": "Golden case: @nestedProperties on @httpPayload members flattens the payload\ntarget's fields to the document root for both request bodies and response bodies."
+      }
+    },
+    "example#WidgetCreateRequest": {
+      "type": "structure",
+      "members": {
+        "source": {
+          "target": "example#WidgetSource"
+        },
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "description": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#WidgetSource": {
+      "type": "union",
+      "members": {
+        "previous": {
+          "target": "example#_SmithplatesRequest"
+        },
+        "name": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    "example#WidgetSummary": {
+      "type": "structure",
+      "members": {
+        "widgetId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "description": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#_SmithplatesRequest": {
+      "type": "structure",
+      "members": {
+        "result": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#range": {
+              "min": 1
+            }
+          }
+        },
+        "child": {
+          "target": "example#_SmithplatesRequest"
+        }
+      }
+    }
+  }
+}

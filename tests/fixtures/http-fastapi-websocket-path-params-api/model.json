@@ -1,0 +1,252 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#HTTPException": {
+      "type": "structure",
+      "members": {
+        "event": {
+          "target": "example#ServerEvent",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ListStreams": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#StreamListOutput"
+      },
+      "traits": {
+        "smithy.api#auth": [],
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/streams",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "streams"
+        ]
+      }
+    },
+    "example#ServerEvent": {
+      "type": "union",
+      "members": {
+        "started": {
+          "target": "example#StreamStarted"
+        },
+        "progress": {
+          "target": "example#StreamProgress"
+        },
+        "completed": {
+          "target": "example#StreamCompleted"
+        }
+      }
+    },
+    "example#Stream": {
+      "type": "structure",
+      "members": {
+        "streamId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#StreamApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#ListStreams"
+        },
+        {
+          "target": "example#StreamEvents"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {},
+        "smithy.api#httpBearerAuth": {}
+      }
+    },
+    "example#StreamCompleted": {
+      "type": "structure",
+      "members": {
+        "stream_id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "exit_code": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#StreamEvents": {
+      "type": "operation",
+      "input": {
+        "target": "example#StreamEventsInput"
+      },
+      "output": {
+        "target": "example#HTTPException"
+      },
+      "traits": {
+        "smithplates.codegen.http#websocket": {},
+        "smithy.api#documentation": "Push-only WebSocket endpoint delivering server events for a given stream.\nPath params identify the stream; the server pushes events without receiving\nany client-to-server messages.",
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/user's/stream/{streamId}/{auth}/{applyOperationAuth}/{getAuthVerifier}/{authenticateRequiredRequest}/{_headers}/{_auth}/{map}/{tuple}/{int}/events/ws",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#suppress": [
+          "HttpMethodSemantics"
+        ],
+        "smithy.api#tags": [
+          "streams"
+        ]
+      }
+    },
+    "example#StreamEventsInput": {
+      "type": "structure",
+      "members": {
+        "streamId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "auth": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "applyOperationAuth": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "getAuthVerifier": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "authenticateRequiredRequest": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "_headers": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "_auth": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "map": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "tuple": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "int": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#StreamList": {
+      "type": "list",
+      "member": {
+        "target": "example#Stream"
+      }
+    },
+    "example#StreamListOutput": {
+      "type": "structure",
+      "members": {
+        "streams": {
+          "target": "example#StreamList",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#StreamProgress": {
+      "type": "structure",
+      "members": {
+        "stream_id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "percent": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#StreamStarted": {
+      "type": "structure",
+      "members": {
+        "stream_id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "message": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}

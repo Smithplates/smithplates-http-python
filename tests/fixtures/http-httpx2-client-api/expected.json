@@ -1,0 +1,22 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "",
+  "files": {
+    "src/generated/example/__init__.py": "5b5bcbe11a0751be3ce3b17d53a48d207dce8c34e64f38ff3cdbaad8bdde1366",
+    "src/generated/example/get_widget_input.py": "e56bce6e578591e0d1bd76f7ceffeaa36c51d36f2feda21b88f99fcb1fb363ff",
+    "src/generated/example/widget_api/client/__init__.py": "5b5bcbe11a0751be3ce3b17d53a48d207dce8c34e64f38ff3cdbaad8bdde1366",
+    "src/generated/example/widget_api/client/client_registry.py": "3b5ddc817dc7f1f07bfb7e251223f0f7c692c475dad5a61198f04f8fbbb749af",
+    "src/generated/example/widget_api/client/client_response.py": "e4e77c5f78987a6e5482de3c9aa0ea4a9872cb6781580ba05e868c9c37e5af86",
+    "src/generated/example/widget_api/client/operation_bindings.py": "1056fe2e45fea28040c91cf5f183501596ce82eeed0a7f05a4c151f1d6b16bff",
+    "src/generated/example/widget_api/client/sync_client_registry.py": "3d280b21a37bce74832a1f3d0b254afbebba22ac0238c13aa2928edaf36dee8c",
+    "src/generated/example/widget_api/client/websocket_client.py": "f103640d013ee5924c1df5681fc59036bc9a4a6d46ff30335293c8068dc0b6d9",
+    "src/generated/example/widget_api/client/widgets_client.py": "61d39b74235680e28b540b82c1be13564cb3ffa7cb92a2e9c8c4d60bb1025a56",
+    "src/generated/example/widget_api/client/widgets_sync_client.py": "6e9916717239c158fedcaef66a6b748189bd5f39afa70600e6ac235e3c202c15",
+    "src/generated/example/widget_api/model_validation.py": "1ca412d4e339ff3cc48c3e1f28a0035f8bb5003bd3c411cdea15c2c10746cd59",
+    "src/generated/example/widget_output.py": "49c61097b9c7a9dd37084643e91c946efe9e87f606cc176dfc8d0fde343950eb",
+    "src/generated/smithplates/codegen/http/bindings.py": "e75609ac4753d324b71b9cb9ce2e3efd0a55eb703a6f9d8f290f6b5437280fe2",
+    "src/generated/smithplates/codegen/http/client_auth.py": "25194c4ce424ecf26fd96f0e9ff82226eff81b96e38bbc4c99c1789d51ed10e9",
+    "src/generated/smithplates/codegen/http/http_problem.py": "f458fdb5c576091118e2326f6a5adf57947cb1987b4b4527d9a58d4de9284171"
+  }
+}

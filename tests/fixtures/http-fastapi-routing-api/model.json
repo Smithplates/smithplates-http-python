@@ -1,0 +1,136 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#ByteStream": {
+      "type": "blob",
+      "traits": {
+        "smithy.api#streaming": {}
+      }
+    },
+    "example#Describe": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#Metadata"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/metadata",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "catalog"
+        ]
+      }
+    },
+    "example#Download": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#DownloadOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/download",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "files"
+        ]
+      }
+    },
+    "example#DownloadOutput": {
+      "type": "structure",
+      "members": {
+        "body": {
+          "target": "smithy.api#Blob",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithplates.codegen.http#httpStaticHeader": {
+          "name": "X-Default",
+          "value": "bound"
+        },
+        "smithy.api#output": {}
+      }
+    },
+    "example#Metadata": {
+      "type": "structure",
+      "members": {
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ReadStream": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#ReadStreamOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/stream",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "files"
+        ]
+      }
+    },
+    "example#ReadStreamOutput": {
+      "type": "structure",
+      "members": {
+        "body": {
+          "target": "example#ByteStream",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "example#ResourcesApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#Describe"
+        },
+        {
+          "target": "example#Download"
+        },
+        {
+          "target": "example#ReadStream"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {},
+        "smithplates.codegen.http#nativeResponses": {},
+        "smithplates.codegen.http#optionalRouteGroups": {}
+      }
+    }
+  }
+}

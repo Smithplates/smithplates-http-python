@@ -1,0 +1,137 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#InspectWidget": {
+      "type": "operation",
+      "input": {
+        "target": "example#InspectWidgetInput"
+      },
+      "output": {
+        "target": "example#WidgetOutput"
+      },
+      "traits": {
+        "smithy.api#documentation": "Route input members are declared headers, then URI path labels, then queries.",
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/v1/widgets/{id}",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "v1_widgets"
+        ]
+      }
+    },
+    "example#InspectWidgetInput": {
+      "type": "structure",
+      "members": {
+        "region": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "X-Region"
+          }
+        },
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "category": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpQuery": "category"
+          }
+        },
+        "since": {
+          "target": "smithy.api#Timestamp",
+          "traits": {
+            "smithy.api#httpQuery": "since",
+            "smithy.api#timestampFormat": "epoch-seconds"
+          }
+        }
+      }
+    },
+    "example#SearchWidgets": {
+      "type": "operation",
+      "input": {
+        "target": "example#SearchWidgetsInput"
+      },
+      "output": {
+        "target": "example#WidgetListOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/v1/widgets",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "v1_widgets"
+        ]
+      }
+    },
+    "example#SearchWidgetsInput": {
+      "type": "structure",
+      "members": {
+        "traceId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "X-Trace-Id"
+          }
+        },
+        "sort": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpQuery": "sort"
+          }
+        },
+        "limit": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "limit"
+          }
+        }
+      }
+    },
+    "example#WidgetApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#InspectWidget"
+        },
+        {
+          "target": "example#SearchWidgets"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {}
+      }
+    },
+    "example#WidgetListOutput": {
+      "type": "structure",
+      "members": {
+        "items": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#WidgetOutput": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}

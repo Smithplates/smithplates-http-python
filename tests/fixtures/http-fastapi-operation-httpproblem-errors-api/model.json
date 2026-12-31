@@ -1,0 +1,177 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#DeleteWidget": {
+      "type": "operation",
+      "input": {
+        "target": "example#DeleteWidgetInput"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "errors": [
+        {
+          "target": "example#DeleteWidget404"
+        }
+      ],
+      "traits": {
+        "smithy.api#http": {
+          "method": "DELETE",
+          "uri": "/v1/widgets/{id}",
+          "code": 204
+        },
+        "smithy.api#idempotent": {},
+        "smithy.api#tags": [
+          "v1_widgets"
+        ]
+      }
+    },
+    "example#DeleteWidget404": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 404
+      }
+    },
+    "example#DeleteWidgetInput": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#MutateWidget": {
+      "type": "operation",
+      "input": {
+        "target": "example#MutateWidgetInput"
+      },
+      "output": {
+        "target": "example#MutateWidget200"
+      },
+      "errors": [
+        {
+          "target": "example#MutateWidget404"
+        },
+        {
+          "target": "example#MutateWidget409"
+        }
+      ],
+      "traits": {
+        "smithy.api#http": {
+          "method": "PATCH",
+          "uri": "/v1/widgets/{id}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "v1_widgets"
+        ]
+      }
+    },
+    "example#MutateWidget200": {
+      "type": "structure",
+      "members": {
+        "body": {
+          "target": "example#WidgetOutput",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#MutateWidget404": {
+      "type": "structure",
+      "members": {},
+      "traits": {
+        "smithplates.codegen.http#httpProblem": {
+          "type": "https://example.com/errors/widget-not-found",
+          "title": "Widget not found",
+          "code": 404
+        },
+        "smithy.api#error": "client"
+      }
+    },
+    "example#MutateWidget409": {
+      "type": "structure",
+      "members": {},
+      "traits": {
+        "smithplates.codegen.http#httpProblem": {
+          "type": "https://example.com/errors/widget-conflict",
+          "title": "Widget conflict",
+          "code": 409
+        },
+        "smithy.api#error": "client"
+      }
+    },
+    "example#MutateWidgetInput": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "body": {
+          "target": "example#WidgetPatch",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#WidgetApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#DeleteWidget"
+        },
+        {
+          "target": "example#MutateWidget"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {},
+        "smithy.api#documentation": "Golden case: operation @httpProblem errors use distinct Problem subclasses in protocol unions."
+      }
+    },
+    "example#WidgetOutput": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#WidgetPatch": {
+      "type": "structure",
+      "members": {
+        "status": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}

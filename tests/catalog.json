@@ -1,0 +1,27 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "catalog#Catalog": {
+      "type": "service",
+      "version": "1",
+      "operations": [{"target": "catalog#Read"}],
+      "traits": {"smithplates.codegen.http#httpService": {}}
+    },
+    "catalog#Read": {
+      "type": "operation",
+      "output": {"target": "catalog#Item"},
+      "traits": {
+        "smithy.api#readonly": {},
+        "smithy.api#tags": ["items"],
+        "smithy.api#http": {"method": "GET", "uri": "/items"}
+      }
+    },
+    "catalog#Item": {
+      "type": "structure",
+      "members": {
+        "title": {"target": "smithy.api#String", "traits": {"smithy.api#required": {}}},
+        "count": {"target": "smithy.api#Integer"}
+      }
+    }
+  }
+}

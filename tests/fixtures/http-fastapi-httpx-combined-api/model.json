@@ -1,0 +1,1324 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#Annotated": {
+      "type": "structure",
+      "members": {
+        "count": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#AssignShelfSku": {
+      "type": "operation",
+      "input": {
+        "target": "example#AssignShelfSkuInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#documentation": "POST with @httpHeader, one @httpLabel, and a primitive payload body member.",
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/shelves/{shelfId}/skus",
+          "code": 201
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#AssignShelfSkuInput": {
+      "type": "structure",
+      "members": {
+        "requestId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "X-Request-Id"
+          }
+        },
+        "shelfId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "sku": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#length": {
+              "min": 2
+            },
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#AttributeSets": {
+      "type": "list",
+      "member": {
+        "target": "example#Attributes"
+      },
+      "traits": {
+        "smithy.api#uniqueItems": {}
+      }
+    },
+    "example#Attributes": {
+      "type": "map",
+      "key": {
+        "target": "example#Label"
+      },
+      "value": {
+        "target": "example#Quantity"
+      }
+    },
+    "example#BaseModel": {
+      "type": "structure",
+      "members": {
+        "count": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ChooseItem": {
+      "type": "operation",
+      "input": {
+        "target": "example#ChooseItemInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/choose",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#ChooseItemInput": {
+      "type": "structure",
+      "members": {
+        "count": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#default": 5,
+            "smithy.api#required": {}
+          }
+        },
+        "priority": {
+          "target": "example#Priority",
+          "traits": {
+            "smithy.api#default": 1
+          }
+        },
+        "condition": {
+          "target": "example#Condition",
+          "traits": {
+            "smithy.api#default": "new",
+            "smithy.api#pattern": "^(?=new)new$"
+          }
+        },
+        "priorities": {
+          "target": "example#Priorities"
+        },
+        "packages": {
+          "target": "example#Packages"
+        },
+        "byName": {
+          "target": "example#PackageMap"
+        },
+        "selection": {
+          "target": "example#Selection"
+        },
+        "receipt": {
+          "target": "example#_InputPackageDetails"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "example#Condition": {
+      "type": "enum",
+      "members": {
+        "NEW": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "new"
+          }
+        },
+        "USED": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "used"
+          }
+        }
+      }
+    },
+    "example#Conflict": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 409
+      }
+    },
+    "example#CreateShelfItem": {
+      "type": "operation",
+      "input": {
+        "target": "example#CreateShelfItemInput"
+      },
+      "output": {
+        "target": "example#ShelfItemOutput"
+      },
+      "errors": [
+        {
+          "target": "example#Conflict"
+        },
+        {
+          "target": "example#ServiceUnavailable"
+        }
+      ],
+      "traits": {
+        "smithy.api#documentation": "POST with @httpHeader, @httpLabel path labels, and a nested structure @httpPayload body.",
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/warehouses/{warehouseId}/shelves/{shelfId}/items",
+          "code": 201
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#CreateShelfItemInput": {
+      "type": "structure",
+      "members": {
+        "idempotencyKey": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "X-Idempotency-Key",
+            "smithy.api#length": {
+              "min": 2
+            }
+          }
+        },
+        "limit": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#default": 5,
+            "smithy.api#httpQuery": "limit",
+            "smithy.api#range": {
+              "min": 1,
+              "max": 10
+            }
+          }
+        },
+        "tags": {
+          "target": "example#Labels",
+          "traits": {
+            "smithy.api#httpQuery": "tag"
+          }
+        },
+        "warehouseId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#pattern": "^w-[0-9]+$",
+            "smithy.api#required": {}
+          }
+        },
+        "shelfId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "details": {
+          "target": "example#ItemDetails",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#Decimal": {
+      "type": "structure",
+      "members": {
+        "count": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#Field": {
+      "type": "structure",
+      "members": {
+        "count": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#InspectPackage": {
+      "type": "operation",
+      "input": {
+        "target": "example#InspectPackageInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/inspect",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#InspectPackageInput": {
+      "type": "structure",
+      "members": {
+        "from": {
+          "target": "example#PackageDetails",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#jsonName": "source",
+            "smithy.api#nestedProperties": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "example#ItemDetails": {
+      "type": "structure",
+      "members": {
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#length": {
+              "min": 1,
+              "max": 32
+            },
+            "smithy.api#required": {}
+          }
+        },
+        "package": {
+          "target": "example#PackageDetails",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "labels": {
+          "target": "example#Labels"
+        },
+        "quantity": {
+          "target": "example#Quantity",
+          "traits": {
+            "smithy.api#default": 1
+          }
+        },
+        "fragile": {
+          "target": "smithy.api#Boolean",
+          "traits": {
+            "smithy.api#default": false
+          }
+        },
+        "note": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#default": "Store \"upright\"\r\nKeep dry"
+          }
+        },
+        "rating": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#range": {
+              "max": 5
+            }
+          }
+        },
+        "attributes": {
+          "target": "example#Attributes",
+          "traits": {
+            "smithy.api#default": {},
+            "smithy.api#length": {
+              "max": 1
+            }
+          }
+        },
+        "sets": {
+          "target": "example#AttributeSets",
+          "traits": {
+            "smithy.api#default": []
+          }
+        },
+        "condition": {
+          "target": "example#Condition"
+        },
+        "price": {
+          "target": "smithy.api#BigDecimal",
+          "traits": {
+            "smithy.api#default": 0.01,
+            "smithy.api#range": {
+              "min": 0.01
+            }
+          }
+        }
+      }
+    },
+    "example#Label": {
+      "type": "string",
+      "traits": {
+        "smithy.api#pattern": "^[a-z]+$"
+      }
+    },
+    "example#Labels": {
+      "type": "list",
+      "member": {
+        "target": "example#Label"
+      },
+      "traits": {
+        "smithy.api#length": {
+          "min": 1,
+          "max": 3
+        },
+        "smithy.api#uniqueItems": {}
+      }
+    },
+    "example#Money": {
+      "type": "bigDecimal",
+      "traits": {
+        "smithy.api#range": {
+          "min": 0.1
+        }
+      }
+    },
+    "example#PackageDetails": {
+      "type": "structure",
+      "members": {
+        "weightKg": {
+          "target": "smithy.api#Float",
+          "traits": {
+            "smithy.api#range": {
+              "min": 0.1
+            },
+            "smithy.api#required": {}
+          }
+        },
+        "dimensions": {
+          "target": "example#PackageDimensions",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "weights": {
+          "target": "example#Weights"
+        }
+      }
+    },
+    "example#PackageDimensions": {
+      "type": "structure",
+      "members": {
+        "lengthCm": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "widthCm": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "heightCm": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#PackageMap": {
+      "type": "map",
+      "key": {
+        "target": "smithy.api#String"
+      },
+      "value": {
+        "target": "example#PackageDetails"
+      }
+    },
+    "example#PackageSlots": {
+      "type": "list",
+      "member": {
+        "target": "example#PackageDetails"
+      },
+      "traits": {
+        "smithy.api#sparse": {}
+      }
+    },
+    "example#Packages": {
+      "type": "list",
+      "member": {
+        "target": "example#PackageDetails"
+      },
+      "traits": {
+        "smithy.api#length": {
+          "min": 1
+        },
+        "smithy.api#uniqueItems": {}
+      }
+    },
+    "example#Priorities": {
+      "type": "list",
+      "member": {
+        "target": "example#Priority"
+      }
+    },
+    "example#Priority": {
+      "type": "intEnum",
+      "members": {
+        "LOW": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": 1
+          }
+        },
+        "HIGH": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": 2
+          }
+        }
+      }
+    },
+    "example#PutItems": {
+      "type": "operation",
+      "input": {
+        "target": "example#PutItemsInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/items/{room}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#PutItemsInput": {
+      "type": "structure",
+      "members": {
+        "room": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "items": {
+          "target": "example#BaseModel"
+        },
+        "adapter": {
+          "target": "example#TypeAdapter"
+        },
+        "detail": {
+          "target": "example#Field"
+        },
+        "note": {
+          "target": "example#Annotated"
+        },
+        "number": {
+          "target": "example#Decimal"
+        },
+        "price": {
+          "target": "example#Money",
+          "traits": {
+            "smithy.api#default": 1.25
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "example#Quantity": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 1,
+          "max": 100
+        }
+      }
+    },
+    "example#RecordPackage": {
+      "type": "operation",
+      "input": {
+        "target": "example#RecordPackageInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/record/{room}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#RecordPackageInput": {
+      "type": "structure",
+      "members": {
+        "room": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "price": {
+          "target": "example#Money",
+          "traits": {
+            "smithy.api#default": 1.25,
+            "smithy.api#httpQuery": "price"
+          }
+        },
+        "details": {
+          "target": "example#SelectionDetails"
+        },
+        "count": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#default": 5,
+            "smithy.api#required": {}
+          }
+        },
+        "active": {
+          "target": "smithy.api#Boolean",
+          "traits": {
+            "smithy.api#default": true
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "example#RejectNullBody": {
+      "type": "operation",
+      "input": {
+        "target": "example#RejectNullBodyInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/name/{room}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#RejectNullBodyInput": {
+      "type": "structure",
+      "members": {
+        "room": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "named": {
+          "target": "example#PackageMap",
+          "traits": {
+            "smithy.api#default": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "example#RequirePackage": {
+      "type": "operation",
+      "input": {
+        "target": "example#RequirePackageInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/require",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#RequirePackageInput": {
+      "type": "structure",
+      "members": {
+        "class": {
+          "target": "example#PackageDetails",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#jsonName": "package-details",
+            "smithy.api#nestedProperties": {},
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "example#Selection": {
+      "type": "union",
+      "members": {
+        "str": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#jsonName": "text",
+            "smithy.api#length": {
+              "min": 2
+            }
+          }
+        },
+        "receipt": {
+          "target": "example#_InputPackageDetails"
+        },
+        "ordered": {
+          "target": "example#Packages"
+        },
+        "named": {
+          "target": "example#PackageMap"
+        },
+        "details": {
+          "target": "example#SelectionDetails"
+        },
+        "level": {
+          "target": "example#SelectionLevel"
+        },
+        "other": {
+          "target": "example#SelectionLevelShape"
+        },
+        "levelShapeShape": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    "example#SelectionDetails": {
+      "type": "structure",
+      "members": {
+        "rating": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "child": {
+          "target": "example#SelectionDetails"
+        },
+        "children": {
+          "target": "example#Selections"
+        }
+      }
+    },
+    "example#SelectionLevel": {
+      "type": "intEnum",
+      "members": {
+        "OK": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": 1
+          }
+        }
+      }
+    },
+    "example#SelectionLevelShape": {
+      "type": "structure",
+      "members": {
+        "x": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#Selections": {
+      "type": "list",
+      "member": {
+        "target": "example#SelectionDetails"
+      }
+    },
+    "example#SendPackage": {
+      "type": "operation",
+      "input": {
+        "target": "example#SendPackageInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/send/{room}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#SendPackageInput": {
+      "type": "structure",
+      "members": {
+        "room": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "cast": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpQuery": "cast"
+          }
+        },
+        "_cast": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpQuery": "mode"
+          }
+        },
+        "_body": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpQuery": "format"
+          }
+        },
+        "from": {
+          "target": "smithy.api#String"
+        },
+        "_token": {
+          "target": "smithy.api#String"
+        },
+        "_bodyAdapter": {
+          "target": "smithy.api#String"
+        },
+        "field_from": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "example#ServiceUnavailable": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithplates.codegen.http#httpProblem": {
+          "type": "https://example.com/errors/service-unavailable",
+          "title": "Service unavailable",
+          "code": 503
+        },
+        "smithy.api#error": "server"
+      }
+    },
+    "example#SetCount": {
+      "type": "operation",
+      "input": {
+        "target": "example#SetCountInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/counts/{room}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#SetCountInput": {
+      "type": "structure",
+      "members": {
+        "room": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "size": {
+          "target": "example#Size",
+          "traits": {
+            "smithy.api#default": 2,
+            "smithy.api#httpQuery": "size"
+          }
+        },
+        "condition": {
+          "target": "example#Condition",
+          "traits": {
+            "smithy.api#default": "new",
+            "smithy.api#httpQuery": "condition",
+            "smithy.api#pattern": "^new$"
+          }
+        },
+        "count": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#default": 5
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "example#SetPriority": {
+      "type": "operation",
+      "input": {
+        "target": "example#SetPriorityInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/priority/{room}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#SetPriorityInput": {
+      "type": "structure",
+      "members": {
+        "room": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#default": 1,
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "priority": {
+          "target": "example#Priority",
+          "traits": {
+            "smithy.api#default": 1,
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "example#ShelfItemOutput": {
+      "type": "structure",
+      "members": {
+        "_token": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "X-Token"
+          }
+        },
+        "class": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "X-Class",
+            "smithy.api#jsonName": "category"
+          }
+        },
+        "field__token": {
+          "target": "smithy.api#String"
+        },
+        "itemId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "details": {
+          "target": "example#ItemDetails"
+        }
+      }
+    },
+    "example#ShelfSkuOutput": {
+      "type": "structure",
+      "members": {
+        "shelfId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "sku": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#Size": {
+      "type": "long",
+      "traits": {
+        "smithy.api#range": {
+          "min": 1
+        }
+      }
+    },
+    "example#Sizes": {
+      "type": "list",
+      "member": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#range": {
+            "min": 1
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#sparse": {}
+      }
+    },
+    "example#SlotPackages": {
+      "type": "operation",
+      "input": {
+        "target": "example#SlotPackagesInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/slots/{room}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#SlotPackagesInput": {
+      "type": "structure",
+      "members": {
+        "room": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "sizes": {
+          "target": "example#Sizes",
+          "traits": {
+            "smithy.api#httpQuery": "sizes"
+          }
+        },
+        "slots": {
+          "target": "example#PackageSlots"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "example#SortPackages": {
+      "type": "operation",
+      "input": {
+        "target": "example#SortPackagesInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/sort/{room}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#SortPackagesInput": {
+      "type": "structure",
+      "members": {
+        "room": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "packages": {
+          "target": "example#Packages"
+        },
+        "named": {
+          "target": "example#PackageMap"
+        },
+        "priority": {
+          "target": "example#Priority"
+        },
+        "receipt": {
+          "target": "example#_InputPackageDetails"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "example#TypeAdapter": {
+      "type": "structure",
+      "members": {
+        "count": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#UpdateShelf": {
+      "type": "operation",
+      "input": {
+        "target": "example#UpdateShelfInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/shelves/{shelfId}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#UpdateShelfInput": {
+      "type": "structure",
+      "members": {
+        "shelfId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "text": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#jsonName": "item-text",
+            "smithy.api#required": {}
+          }
+        },
+        "itemCount": {
+          "target": "example#Quantity",
+          "traits": {
+            "smithy.api#default": 5
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "example#WarehouseApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#_Validation"
+        },
+        {
+          "target": "example#AssignShelfSku"
+        },
+        {
+          "target": "example#ChooseItem"
+        },
+        {
+          "target": "example#CreateShelfItem"
+        },
+        {
+          "target": "example#InspectPackage"
+        },
+        {
+          "target": "example#PutItems"
+        },
+        {
+          "target": "example#RecordPackage"
+        },
+        {
+          "target": "example#RejectNullBody"
+        },
+        {
+          "target": "example#RequirePackage"
+        },
+        {
+          "target": "example#SendPackage"
+        },
+        {
+          "target": "example#SetCount"
+        },
+        {
+          "target": "example#SetPriority"
+        },
+        {
+          "target": "example#SlotPackages"
+        },
+        {
+          "target": "example#SortPackages"
+        },
+        {
+          "target": "example#UpdateShelf"
+        }
+      ],
+      "errors": [
+        {
+          "target": "example#ServiceUnavailable"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {}
+      }
+    },
+    "example#Weights": {
+      "type": "list",
+      "member": {
+        "target": "smithy.api#BigDecimal",
+        "traits": {
+          "smithy.api#range": {
+            "min": 0.01
+          }
+        }
+      }
+    },
+    "example#_InputPackageDetails": {
+      "type": "structure",
+      "members": {
+        "code": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "from": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    "example#_Validation": {
+      "type": "operation",
+      "input": {
+        "target": "example#_ValidationInput"
+      },
+      "output": {
+        "target": "example#ShelfSkuOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/store/{room}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "warehouse"
+        ]
+      }
+    },
+    "example#_ValidationInput": {
+      "type": "structure",
+      "members": {
+        "room": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "packages": {
+          "target": "example#Packages",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    }
+  }
+}

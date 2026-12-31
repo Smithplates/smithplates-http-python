@@ -1,0 +1,338 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#CreateProject": {
+      "type": "operation",
+      "input": {
+        "target": "example#CreateProjectInput"
+      },
+      "output": {
+        "target": "example#ProjectOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/projects",
+          "code": 201
+        },
+        "smithy.api#tags": [
+          "projects"
+        ]
+      }
+    },
+    "example#CreateProjectInput": {
+      "type": "structure",
+      "members": {
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#CreateProjectTask": {
+      "type": "operation",
+      "input": {
+        "target": "example#CreateProjectTaskInput"
+      },
+      "output": {
+        "target": "example#TaskOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/projects/{projectId}/tasks",
+          "code": 201
+        },
+        "smithy.api#tags": [
+          "project_tasks"
+        ]
+      }
+    },
+    "example#CreateProjectTaskInput": {
+      "type": "structure",
+      "members": {
+        "projectId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "title": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#GetProject": {
+      "type": "operation",
+      "input": {
+        "target": "example#GetProjectInput"
+      },
+      "output": {
+        "target": "example#ProjectOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/projects/{projectId}",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "projects"
+        ]
+      }
+    },
+    "example#GetProjectInput": {
+      "type": "structure",
+      "members": {
+        "projectId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#GetProjectTask": {
+      "type": "operation",
+      "input": {
+        "target": "example#GetProjectTaskInput"
+      },
+      "output": {
+        "target": "example#TaskOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/projects/{projectId}/tasks/{taskId}",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "project_tasks"
+        ]
+      }
+    },
+    "example#GetProjectTaskInput": {
+      "type": "structure",
+      "members": {
+        "projectId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "taskId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ListProjectTasks": {
+      "type": "operation",
+      "input": {
+        "target": "example#ListProjectTasksInput"
+      },
+      "output": {
+        "target": "example#TaskListOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/projects/{projectId}/tasks",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "project_tasks"
+        ]
+      }
+    },
+    "example#ListProjectTasksInput": {
+      "type": "structure",
+      "members": {
+        "projectId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "page": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpQuery": "page"
+          }
+        }
+      }
+    },
+    "example#ListProjects": {
+      "type": "operation",
+      "input": {
+        "target": "example#ListProjectsInput"
+      },
+      "output": {
+        "target": "example#ProjectListOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/projects",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "projects"
+        ]
+      }
+    },
+    "example#ListProjectsInput": {
+      "type": "structure",
+      "members": {
+        "limit": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "limit"
+          }
+        }
+      }
+    },
+    "example#Project": {
+      "type": "resource",
+      "identifiers": {
+        "projectId": {
+          "target": "smithy.api#String"
+        }
+      },
+      "properties": {
+        "name": {
+          "target": "smithy.api#String"
+        }
+      },
+      "create": {
+        "target": "example#CreateProject"
+      },
+      "read": {
+        "target": "example#GetProject"
+      },
+      "list": {
+        "target": "example#ListProjects"
+      },
+      "resources": [
+        {
+          "target": "example#Task"
+        }
+      ]
+    },
+    "example#ProjectApi": {
+      "type": "service",
+      "version": "1",
+      "resources": [
+        {
+          "target": "example#Project"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {}
+      }
+    },
+    "example#ProjectListOutput": {
+      "type": "structure",
+      "members": {
+        "items": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ProjectOutput": {
+      "type": "structure",
+      "members": {
+        "projectId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#Task": {
+      "type": "resource",
+      "identifiers": {
+        "projectId": {
+          "target": "smithy.api#String"
+        },
+        "taskId": {
+          "target": "smithy.api#String"
+        }
+      },
+      "properties": {
+        "title": {
+          "target": "smithy.api#String"
+        }
+      },
+      "create": {
+        "target": "example#CreateProjectTask"
+      },
+      "read": {
+        "target": "example#GetProjectTask"
+      },
+      "list": {
+        "target": "example#ListProjectTasks"
+      }
+    },
+    "example#TaskListOutput": {
+      "type": "structure",
+      "members": {
+        "items": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#TaskOutput": {
+      "type": "structure",
+      "members": {
+        "projectId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "taskId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "title": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}

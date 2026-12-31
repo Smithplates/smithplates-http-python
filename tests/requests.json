@@ -1,0 +1,94 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#Catalog": {
+      "type": "service",
+      "version": "1",
+      "traits": {"smithplates.codegen.http#httpService": {}},
+      "operations": [
+        {"target": "example#ReadTree"},
+        {"target": "example#ReadFile"},
+        {"target": "example#Upload"},
+        {"target": "example#Update"},
+        {"target": "example#Reset"}
+      ]
+    },
+    "example#ReadTree": {
+      "type": "operation", "input": {"target": "example#Lookup"},
+      "traits": {
+        "smithy.api#tags": ["items"],
+        "smithy.api#http": {"method": "GET", "uri": "/items/{folder+}/meta/{name}", "code": 204}
+      }
+    },
+    "example#ReadFile": {
+      "type": "operation", "input": {"target": "example#Lookup"},
+      "traits": {
+        "smithy.api#tags": ["items"],
+        "smithy.api#http": {"method": "GET", "uri": "/files/{folder}/meta/{name}", "code": 204}
+      }
+    },
+    "example#Lookup": {
+      "type": "structure",
+      "members": {
+        "folder": {"target": "smithy.api#String", "traits": {"smithy.api#required": {}, "smithy.api#httpLabel": {}}},
+        "name": {"target": "smithy.api#String", "traits": {"smithy.api#required": {}, "smithy.api#httpLabel": {}}}
+      }
+    },
+    "example#Upload": {
+      "type": "operation", "input": {"target": "example#UploadInput"},
+      "traits": {
+        "smithy.api#tags": ["items"],
+        "smithy.api#http": {"method": "POST", "uri": "/upload", "code": 204}
+      }
+    },
+    "example#FileName": {"type": "string", "traits": {"smithy.api#default": "upload.bin"}},
+    "example#UploadInput": {
+      "type": "structure",
+      "members": {
+        "fileName": {
+          "target": "example#FileName",
+          "traits": {"smithy.api#required": {}, "smithy.api#httpQuery": "file", "smithy.api#default": null}
+        },
+        "data": {
+          "target": "smithy.api#Blob",
+          "traits": {"smithy.api#required": {}, "smithy.api#httpPayload": {}, "smithplates.codegen.http#multipartFile": "fileName"}
+        }
+      }
+    },
+    "example#Update": {
+      "type": "operation", "input": {"target": "example#UpdateInput"},
+      "traits": {
+        "smithy.api#tags": ["items"],
+        "smithy.api#http": {"method": "POST", "uri": "/update", "code": 204}
+      }
+    },
+    "example#Limit": {"type": "integer", "traits": {"smithy.api#default": 7}},
+    "example#Level": {
+      "type": "enum", "traits": {"smithy.api#default": "LOW"},
+      "members": {"LOW": {"target": "smithy.api#Unit"}}
+    },
+    "example#UpdateInput": {
+      "type": "structure",
+      "members": {
+        "count": {"target": "smithy.api#PrimitiveInteger", "traits": {"smithy.api#required": {}}},
+        "limit": {"target": "example#Limit", "traits": {"smithy.api#required": {}}},
+        "level": {"target": "example#Level", "traits": {"smithy.api#required": {}}},
+        "size": {"target": "example#Limit", "traits": {"smithy.api#default": 2}},
+        "offset": {"target": "example#Limit", "traits": {"smithy.api#default": null}}
+      }
+    },
+    "example#Reset": {
+      "type": "operation", "input": {"target": "example#ResetInput"},
+      "traits": {
+        "smithy.api#tags": ["items"],
+        "smithy.api#http": {"method": "POST", "uri": "/reset", "code": 204}
+      }
+    },
+    "example#ResetInput": {
+      "type": "structure",
+      "members": {
+        "count": {"target": "smithy.api#PrimitiveInteger", "traits": {"smithy.api#required": {}, "smithy.api#default": null}}
+      }
+    }
+  }
+}

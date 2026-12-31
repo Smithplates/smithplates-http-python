@@ -1,0 +1,33 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "",
+  "files": {
+    "src/generated/example/__init__.py": "5b5bcbe11a0751be3ce3b17d53a48d207dce8c34e64f38ff3cdbaad8bdde1366",
+    "src/generated/example/asset_api/api_exception_handler.py": "affd46b2d0160285ea45191bc23cdae0d24e854c274a8381b21683fb65d64472",
+    "src/generated/example/asset_api/api_exceptions.py": "12bb1ff4687b0dd415c2954cf860d314c61c107543395d58a6f799986aa4bac4",
+    "src/generated/example/asset_api/api_response.py": "2044104a9b0f923353b86e40f3de51e4f5f6c3405f2ed63c5dde929490368542",
+    "src/generated/example/asset_api/apis/__init__.py": "dfae3d5d224279916c42870b865319a47c3da6973d6a1c3122381a590257e196",
+    "src/generated/example/asset_api/apis/assets_api.py": "b4bc41921b689758b85921b408c39baa73f289099fdc2f05c7186bd339fed58e",
+    "src/generated/example/asset_api/apis/assets_api_base.py": "12fbac43c831e76c79a27a8781cff73d135818ff03d0e3fea700b45dfc2631e8",
+    "src/generated/example/asset_api/app_factory.py": "1e1c3b4fc3fdea9bca42807cc36caa74c7823fb989a28fb866660b2cbeb1fbef",
+    "src/generated/example/asset_api/app_services.py": "30a8f21f3b31ac29555fd5e9dc08c90c1b0ddf693c2a943a98f07d360c9ece7c",
+    "src/generated/example/asset_api/model_validation.py": "1ca412d4e339ff3cc48c3e1f28a0035f8bb5003bd3c411cdea15c2c10746cd59",
+    "src/generated/example/asset_api/operation_bindings.py": "969cd3f633ec02d77da3e52bbac04714904d191d1e02b0ee67b6e450b6313d97",
+    "src/generated/example/asset_api/websocket_routes.py": "0e0b18341ec01ab6f52a799bd38602a54de5eb1fca262daedaca1f842a1bc901",
+    "src/generated/example/asset_output.py": "5a87698710061fa41f0354e83ead1135b58e5398f1823d2477a6a16e2045cacd",
+    "src/generated/example/asset_state_patch.py": "1c9f9813b5beebe4387fc04803e6ef2f7881efe2cf805df2fa94c551127b67a7",
+    "src/generated/example/get_asset200.py": "d4e0e8dd3c2cb1df34653615a12462bce67125a6e319960c260a354db5d3699a",
+    "src/generated/example/get_asset_content404.py": "300344217615e0d2c3d2e1bd589141c9f4170e6886347d5a5b4a7c0f5ce7c180",
+    "src/generated/example/get_asset_content_input.py": "55da525984ca730d5a6db7c57097d08452f171bb561a5a3288d186ee3f8318ca",
+    "src/generated/example/get_asset_input.py": "57b61307b0809339c7326195b2b97f7d73053c8aca7c9b0d1b0c144185452218",
+    "src/generated/example/redirect.py": "875cb39128a8f9008b430f9d9200e1eac3f1f4e7885d96d10074fb869f2af54a",
+    "src/generated/example/update_asset_state409.py": "9dab0df2b8b3aeed45628b92667a8594b7d82821c2c14053e6483d8d4319d0b9",
+    "src/generated/example/update_asset_state_input.py": "6bc391da41aa129dd556423d5e2ca1f494d7d98a8122e20697f66324499179f3",
+    "src/generated/smithplates/codegen/http/bindings.py": "e75609ac4753d324b71b9cb9ce2e3efd0a55eb703a6f9d8f290f6b5437280fe2",
+    "src/generated/smithplates/codegen/http/body_validation.py": "7b8144c2344eef107ca84c7744a2f186948322251117423d1fdc42a26af1667d",
+    "src/generated/smithplates/codegen/http/http_problem.py": "f458fdb5c576091118e2326f6a5adf57947cb1987b4b4527d9a58d4de9284171",
+    "src/generated/smithplates/codegen/http/request_validation.py": "8a0e4c7a6b53eb8c8f883671cd9baf16f4b3597753e003267a949af2296bd86a",
+    "src/generated/smithplates/codegen/http/server_auth.py": "a697d1427e49e1f2a3ec30690e1906d5c199b4722dcdd21b2a48bab6db2d5f26"
+  }
+}

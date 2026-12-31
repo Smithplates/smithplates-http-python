@@ -1,0 +1,18 @@
+{
+  "python": {
+    "http": {
+      "server": {
+        "webFramework": "fastapi"
+      },
+      "client": {
+        "mode": "both"
+      },
+      "outputs": [
+        {
+          "sourceOutputDir": "src/generated",
+          "testOutputDir": "test"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "python": {
+    "http": {
+      "server": {
+        "webFramework": "fastapi",
+        "validation": {
+          "extra_fields": "allow"
+        },
+        "packageName": "generated.chat_api"
+      },
+      "client": {
+        "httpLibrary": "httpx",
+        "packageName": "generated.chat_api_client"
+      },
+      "outputs": [
+        {
+          "sourceOutputDir": "src/generated",
+          "testOutputDir": "test"
+        }
+      ]
+    }
+  }
+}

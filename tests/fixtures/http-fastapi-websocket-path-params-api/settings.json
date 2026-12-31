@@ -1,0 +1,20 @@
+{
+  "python": {
+    "http": {
+      "server": {
+        "webFramework": "fastapi",
+        "packageName": "generated.example"
+      },
+      "client": {
+        "httpLibrary": "httpx",
+        "packageName": "generated.example"
+      },
+      "outputs": [
+        {
+          "sourceOutputDir": "src/generated",
+          "testOutputDir": "test"
+        }
+      ]
+    }
+  }
+}

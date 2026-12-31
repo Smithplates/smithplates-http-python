@@ -1,0 +1,27 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "",
+  "files": {
+    "src/generated/example/__init__.py": "5b5bcbe11a0751be3ce3b17d53a48d207dce8c34e64f38ff3cdbaad8bdde1366",
+    "src/generated/example/assign_shelf_sku_input.py": "b58d1649205e82f8928150c797dd5e4f68c14600eadc3c117dab253209aadc16",
+    "src/generated/example/conflict.py": "2bf19d77d040113cd5e492e31db6b592910dc543e8e3138684cabfa6ad21c249",
+    "src/generated/example/create_shelf_item_input.py": "0783515b3e2c2e9fba19362482c4938a803228645e1701cd95ac8c27ed06e23f",
+    "src/generated/example/item_details.py": "4304923f62377084c051d70980492e0051abb4f5cc4b8ceac00b05429eeab3bd",
+    "src/generated/example/package_details.py": "780d2adce82bf1301cbeeaefce22e5192071813f738d3ae45f3f5b4623f0c719",
+    "src/generated/example/package_dimensions.py": "97e832043749df452ab19f31e6295191ceadab7f3626131f62ed73481fd88c15",
+    "src/generated/example/service_unavailable.py": "a4e936146e76a2f0209cde92163da843aba60b929d7ad72581b7812a8a9cd74a",
+    "src/generated/example/shelf_item_output.py": "b92a9f56a39b1b8c270eecb31133ed752414d613c8f102bf728b428daa0e3633",
+    "src/generated/example/shelf_sku_output.py": "3cfbbbd52030cbe1d1db7b4f43cb5157d3c649df39d81419a5566ab7c1e099eb",
+    "src/generated/example/warehouse_api/client/__init__.py": "5b5bcbe11a0751be3ce3b17d53a48d207dce8c34e64f38ff3cdbaad8bdde1366",
+    "src/generated/example/warehouse_api/client/client_response.py": "484887b3360bf77a500666c5aae96b11c1fba4248a70000602bc14ad22406c2b",
+    "src/generated/example/warehouse_api/client/operation_bindings.py": "c18cb072cd9107b6029248c9f7f29d8976a05aa1917536a89e2b3f96aec3ae61",
+    "src/generated/example/warehouse_api/client/sync_client_registry.py": "cc1caecab0e49437122616286c888fc08e58a0d2fd79079cbcb35d55a88fb037",
+    "src/generated/example/warehouse_api/client/warehouse_sync_client.py": "9b2417f0678ae0f51ade9876414190b9c22a14ef1314b31320e613df97c3fe8a",
+    "src/generated/example/warehouse_api/client/websocket_client.py": "3ef61c786169ed9e82f25a6a532ae42ccbdbfd93237703360aed198e44d69edc",
+    "src/generated/example/warehouse_api/model_validation.py": "1ca412d4e339ff3cc48c3e1f28a0035f8bb5003bd3c411cdea15c2c10746cd59",
+    "src/generated/smithplates/codegen/http/bindings.py": "e75609ac4753d324b71b9cb9ce2e3efd0a55eb703a6f9d8f290f6b5437280fe2",
+    "src/generated/smithplates/codegen/http/client_auth.py": "25194c4ce424ecf26fd96f0e9ff82226eff81b96e38bbc4c99c1789d51ed10e9",
+    "src/generated/smithplates/codegen/http/http_problem.py": "f458fdb5c576091118e2326f6a5adf57947cb1987b4b4527d9a58d4de9284171"
+  }
+}

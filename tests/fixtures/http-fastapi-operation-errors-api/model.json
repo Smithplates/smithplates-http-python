@@ -1,0 +1,137 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#GetWidget": {
+      "type": "operation",
+      "input": {
+        "target": "example#GetWidgetInput"
+      },
+      "output": {
+        "target": "example#GetWidget200"
+      },
+      "errors": [
+        {
+          "target": "example#GetWidget404"
+        }
+      ],
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/v1/widgets/{id}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "v1_widgets"
+        ]
+      }
+    },
+    "example#GetWidget200": {
+      "type": "structure",
+      "members": {
+        "body": {
+          "target": "example#WidgetOutput",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#GetWidget404": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 404
+      }
+    },
+    "example#GetWidgetInput": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ListWidgets": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#ListWidgets200"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/v1/widgets",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "v1_widgets"
+        ]
+      }
+    },
+    "example#ListWidgets200": {
+      "type": "structure",
+      "members": {
+        "body": {
+          "target": "example#WidgetListOutput",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#WidgetApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#GetWidget"
+        },
+        {
+          "target": "example#ListWidgets"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {},
+        "smithy.api#documentation": "Golden case: operation-level errors returned as union types (no exceptions),\nwith @httpPayload output flattening and operation_bindings dispatch."
+      }
+    },
+    "example#WidgetListOutput": {
+      "type": "structure",
+      "members": {
+        "items": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#WidgetOutput": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}

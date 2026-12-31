@@ -1,0 +1,99 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#Event": {
+      "type": "union",
+      "members": {
+        "created": {
+          "target": "example#EventCreated"
+        },
+        "deleted": {
+          "target": "example#EventDeleted"
+        }
+      }
+    },
+    "example#EventApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#ListEvents"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {},
+        "smithy.api#documentation": "Golden case: unions referenced only as list members are emitted and validate."
+      }
+    },
+    "example#EventCreated": {
+      "type": "structure",
+      "members": {
+        "eventId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#EventDeleted": {
+      "type": "structure",
+      "members": {
+        "eventId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#EventList": {
+      "type": "structure",
+      "members": {
+        "items": {
+          "target": "example#EventListItems",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#EventListItems": {
+      "type": "list",
+      "member": {
+        "target": "example#Event"
+      }
+    },
+    "example#ListEvents": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#ListEvents200"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/events",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "events"
+        ]
+      }
+    },
+    "example#ListEvents200": {
+      "type": "structure",
+      "members": {
+        "body": {
+          "target": "example#EventList",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}
