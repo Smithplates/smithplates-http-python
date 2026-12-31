@@ -1,0 +1,6 @@
+{
+  "exit": 1,
+  "stderr": "smithplates: generation: python.http.outputs[0] server: Duplicate resolved output path 'src/generated/example/ping_api/app_factory.py': python.http.server.app_factory, custom.http.server.collision\n",
+  "stdout": "",
+  "files": {}
+}

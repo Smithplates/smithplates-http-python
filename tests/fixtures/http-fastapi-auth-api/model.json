@@ -1,0 +1,108 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#AuthApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#Optional"
+        },
+        {
+          "target": "example#Public"
+        },
+        {
+          "target": "example#Required"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpCookieAuth": {
+          "name": "session"
+        },
+        "smithplates.codegen.http#httpService": {},
+        "smithy.api#auth": [
+          "smithy.api#httpBearerAuth",
+          "smithy.api#httpApiKeyAuth",
+          "smithplates.codegen.http#httpCookieAuth"
+        ],
+        "smithy.api#documentation": "Authentication fixture service.",
+        "smithy.api#httpApiKeyAuth": {
+          "name": "X-API-Key",
+          "in": "header",
+          "scheme": "ApiKey"
+        },
+        "smithy.api#httpBearerAuth": {}
+      }
+    },
+    "example#AuthOutput": {
+      "type": "structure",
+      "members": {
+        "authenticated": {
+          "target": "smithy.api#Boolean",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#Optional": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#AuthOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/optional",
+          "code": 200
+        },
+        "smithy.api#optionalAuth": {},
+        "smithy.api#tags": [
+          "auth"
+        ]
+      }
+    },
+    "example#Public": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#AuthOutput"
+      },
+      "traits": {
+        "smithy.api#auth": [],
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/public",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "auth"
+        ]
+      }
+    },
+    "example#Required": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#AuthOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/required",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "auth"
+        ]
+      }
+    }
+  }
+}

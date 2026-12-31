@@ -1,0 +1,25 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "",
+  "files": {
+    "src/generated/example/__init__.py": "5b5bcbe11a0751be3ce3b17d53a48d207dce8c34e64f38ff3cdbaad8bdde1366",
+    "src/generated/example/auth_api/api_exception_handler.py": "71b8450d2d4e0e0656635b28c2cd4907c52281986eb98b6eb2348971d392f0b8",
+    "src/generated/example/auth_api/api_exceptions.py": "12bb1ff4687b0dd415c2954cf860d314c61c107543395d58a6f799986aa4bac4",
+    "src/generated/example/auth_api/api_response.py": "4a118545568bcccaa851a45d579035704493ea43e21c9516cca2b12fa2ccb647",
+    "src/generated/example/auth_api/apis/__init__.py": "1ee6b56abd8d454c6976d19d19fb3a499c822ff68adec183be69053eb8e68cfb",
+    "src/generated/example/auth_api/apis/auth_api.py": "66c6bd389d19e57f40505f18e10f644420b703a707f3476f67d1894a4385a77b",
+    "src/generated/example/auth_api/apis/auth_api_base.py": "ef8da79ad9db30390928d5fcd71baad74a0db64689e49249a49ea3c67d6b3556",
+    "src/generated/example/auth_api/app_factory.py": "8e563db9891b35391e6c6a93df1df26b6be7173fa183724eed5c09907aaf840b",
+    "src/generated/example/auth_api/app_services.py": "e26d78ca05078b434e556dd3756e9717df4a0b73f7c5103be4c75b7119d05280",
+    "src/generated/example/auth_api/model_validation.py": "1ca412d4e339ff3cc48c3e1f28a0035f8bb5003bd3c411cdea15c2c10746cd59",
+    "src/generated/example/auth_api/operation_bindings.py": "b537e326c73c44a3024a4d2aef96330f15099bbc19885729e6f5364ae6bef5d1",
+    "src/generated/example/auth_api/websocket_routes.py": "0e0b18341ec01ab6f52a799bd38602a54de5eb1fca262daedaca1f842a1bc901",
+    "src/generated/example/auth_output.py": "79319014cb920d87d59d2e0fcfbc62836549d8d42c49772f5a642aa2e7d82b09",
+    "src/generated/smithplates/codegen/http/bindings.py": "e75609ac4753d324b71b9cb9ce2e3efd0a55eb703a6f9d8f290f6b5437280fe2",
+    "src/generated/smithplates/codegen/http/body_validation.py": "7b8144c2344eef107ca84c7744a2f186948322251117423d1fdc42a26af1667d",
+    "src/generated/smithplates/codegen/http/http_problem.py": "f458fdb5c576091118e2326f6a5adf57947cb1987b4b4527d9a58d4de9284171",
+    "src/generated/smithplates/codegen/http/request_validation.py": "8a0e4c7a6b53eb8c8f883671cd9baf16f4b3597753e003267a949af2296bd86a",
+    "src/generated/smithplates/codegen/http/server_auth.py": "a697d1427e49e1f2a3ec30690e1906d5c199b4722dcdd21b2a48bab6db2d5f26"
+  }
+}

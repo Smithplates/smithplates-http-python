@@ -1,0 +1,48 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#Ping": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#PingOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/ping",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "ping"
+        ]
+      }
+    },
+    "example#PingApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#Ping"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {}
+      }
+    },
+    "example#PingOutput": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}

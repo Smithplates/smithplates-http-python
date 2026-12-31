@@ -1,0 +1,30 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "",
+  "files": {
+    "src/generated/example/__init__.py": "5b5bcbe11a0751be3ce3b17d53a48d207dce8c34e64f38ff3cdbaad8bdde1366",
+    "src/generated/example/content_api/api_exception_handler.py": "e15239f3458e28f6abb3a7b172892fed44eaa8f550ccfa78e9c45b951425c8ae",
+    "src/generated/example/content_api/api_exceptions.py": "12bb1ff4687b0dd415c2954cf860d314c61c107543395d58a6f799986aa4bac4",
+    "src/generated/example/content_api/api_response.py": "fd03095374fe47a8a293f599c80a721cb8d33781491143ab58f269a751fff23c",
+    "src/generated/example/content_api/apis/__init__.py": "8368019d0616917a33be5efb432f348f85194aba335991df2a83d8592ea2a242",
+    "src/generated/example/content_api/apis/content_api.py": "486a59e7b11aaf258e73ff02767e48923ce767f3150266e8fcb3f9f5b52e5f80",
+    "src/generated/example/content_api/apis/content_api_base.py": "010e351c03bcff672ae348e2852134f914edf81cf991d168158bc2558213a0ff",
+    "src/generated/example/content_api/app_factory.py": "82f33691b5751c89d5dbd40a7e0bdda22ae751ac9b37acc296b1caa88039de4e",
+    "src/generated/example/content_api/app_services.py": "d3c40724a5f34b173911c619ce6caa1845111a375b7ae9e97475449d976141e6",
+    "src/generated/example/content_api/model_validation.py": "1ca412d4e339ff3cc48c3e1f28a0035f8bb5003bd3c411cdea15c2c10746cd59",
+    "src/generated/example/content_api/operation_bindings.py": "0baf10107d37c02fd9304b5830e46141ad7922ef4ce9b2d1984df0d352dcff4e",
+    "src/generated/example/content_api/websocket_routes.py": "0e0b18341ec01ab6f52a799bd38602a54de5eb1fca262daedaca1f842a1bc901",
+    "src/generated/example/content_output.py": "24c5d0de6038bf61efeb734b7eebeafef624f1b47353f7a6ba4f309d84fc2daa",
+    "src/generated/example/create_content_input.py": "cc6261a5b524740b122258e802331db4f4862959ec1afd9cabcdccc14eb4968f",
+    "src/generated/example/get_content_input.py": "1c8cfb99132ce8ea964d4894e55f7ce5255462e706067134dd29521eab3b3d41",
+    "src/generated/example/image_asset.py": "61f790469a7efa91141b03651aad0f47ffa6715d3bf1664ee1ed3cdb3d4064fc",
+    "src/generated/example/media_attachment.py": "38e33ccede80eb9b233c41c57a1500c85b1d4ea6f0989f8aa1424bb538c65822",
+    "src/generated/example/postal_address.py": "5eaeac8d748f5f308602b041b61727b4297288fb745fa73f804736d7b7dc4a9d",
+    "src/generated/smithplates/codegen/http/bindings.py": "e75609ac4753d324b71b9cb9ce2e3efd0a55eb703a6f9d8f290f6b5437280fe2",
+    "src/generated/smithplates/codegen/http/body_validation.py": "7b8144c2344eef107ca84c7744a2f186948322251117423d1fdc42a26af1667d",
+    "src/generated/smithplates/codegen/http/http_problem.py": "f458fdb5c576091118e2326f6a5adf57947cb1987b4b4527d9a58d4de9284171",
+    "src/generated/smithplates/codegen/http/request_validation.py": "8a0e4c7a6b53eb8c8f883671cd9baf16f4b3597753e003267a949af2296bd86a",
+    "src/generated/smithplates/codegen/http/server_auth.py": "a697d1427e49e1f2a3ec30690e1906d5c199b4722dcdd21b2a48bab6db2d5f26"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#GetWidget": {
+      "type": "operation",
+      "input": {
+        "target": "example#GetWidgetInput"
+      },
+      "output": {
+        "target": "example#WidgetOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/widgets/{widgetId}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "widgets"
+        ]
+      }
+    },
+    "example#GetWidgetInput": {
+      "type": "structure",
+      "members": {
+        "widgetId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#WidgetApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#GetWidget"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {}
+      }
+    },
+    "example#WidgetOutput": {
+      "type": "structure",
+      "members": {
+        "widgetId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#AssetApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#GetAsset"
+        },
+        {
+          "target": "example#GetAssetContent"
+        },
+        {
+          "target": "example#UpdateAssetState"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {},
+        "smithy.api#documentation": "Golden case: output @httpPayload flattening, @httpHeader redirect responses,\nand operation error with @httpProblem implying `application/problem+json`."
+      }
+    },
+    "example#AssetOutput": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "status": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#AssetStatePatch": {
+      "type": "structure",
+      "members": {
+        "status": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#GetAsset": {
+      "type": "operation",
+      "input": {
+        "target": "example#GetAssetInput"
+      },
+      "output": {
+        "target": "example#GetAsset200"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/assets/{id}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "assets"
+        ]
+      }
+    },
+    "example#GetAsset200": {
+      "type": "structure",
+      "members": {
+        "body": {
+          "target": "example#AssetOutput",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#GetAssetContent": {
+      "type": "operation",
+      "input": {
+        "target": "example#GetAssetContentInput"
+      },
+      "output": {
+        "target": "example#Redirect"
+      },
+      "errors": [
+        {
+          "target": "example#GetAssetContent404"
+        }
+      ],
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/assets/{id}/content",
+          "code": 302
+        },
+        "smithy.api#tags": [
+          "assets"
+        ]
+      }
+    },
+    "example#GetAssetContent404": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 404
+      }
+    },
+    "example#GetAssetContentInput": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#GetAssetInput": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#Redirect": {
+      "type": "structure",
+      "members": {
+        "url": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "Location",
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#UpdateAssetState": {
+      "type": "operation",
+      "input": {
+        "target": "example#UpdateAssetStateInput"
+      },
+      "output": {
+        "target": "example#GetAsset200"
+      },
+      "errors": [
+        {
+          "target": "example#UpdateAssetState409"
+        }
+      ],
+      "traits": {
+        "smithy.api#http": {
+          "method": "PATCH",
+          "uri": "/assets/{id}/state",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "assets"
+        ]
+      }
+    },
+    "example#UpdateAssetState409": {
+      "type": "structure",
+      "members": {},
+      "traits": {
+        "smithplates.codegen.http#httpProblem": {
+          "type": "https://example.com/errors/state-conflict",
+          "title": "Asset state conflict",
+          "code": 409
+        },
+        "smithy.api#error": "client"
+      }
+    },
+    "example#UpdateAssetStateInput": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "body": {
+          "target": "example#AssetStatePatch",
+          "traits": {
+            "smithy.api#httpPayload": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}

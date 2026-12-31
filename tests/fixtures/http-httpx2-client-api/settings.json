@@ -1,0 +1,16 @@
+{
+  "python": {
+    "http": {
+      "client": {
+        "httpLibrary": "httpx2",
+        "mode": "both"
+      },
+      "outputs": [
+        {
+          "sourceOutputDir": "src/generated",
+          "testOutputDir": "test"
+        }
+      ]
+    }
+  }
+}

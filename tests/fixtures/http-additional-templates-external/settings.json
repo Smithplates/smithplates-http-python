@@ -1,0 +1,18 @@
+{
+  "python": {
+    "enableExternalTemplates": true,
+    "http": {
+      "server": {
+        "webFramework": "fastapi",
+        "packageName": "generated.ping_api",
+        "additionalTemplatesDirectory": "tests/external/http-additional-templates-external"
+      },
+      "outputs": [
+        {
+          "sourceOutputDir": "src/generated",
+          "testOutputDir": "test"
+        }
+      ]
+    }
+  }
+}

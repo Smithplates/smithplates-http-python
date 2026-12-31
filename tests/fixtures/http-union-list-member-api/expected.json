@@ -1,0 +1,29 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "",
+  "files": {
+    "src/generated/example/__init__.py": "5b5bcbe11a0751be3ce3b17d53a48d207dce8c34e64f38ff3cdbaad8bdde1366",
+    "src/generated/example/event.py": "a11162ef669664d698901e55f2912e807f1ddbcee9eab00773009e579889f389",
+    "src/generated/example/event_api/api_exception_handler.py": "a86c7d92a31163588db449e22ff340b9917bce8fd5cd3f2e0dd59b836ad89b21",
+    "src/generated/example/event_api/api_exceptions.py": "12bb1ff4687b0dd415c2954cf860d314c61c107543395d58a6f799986aa4bac4",
+    "src/generated/example/event_api/api_response.py": "5e230de56ce62e8e466b8318517b20cd8a1e031dd1585d54e567672f0bf3522e",
+    "src/generated/example/event_api/apis/__init__.py": "7d23e4980d899645a51624c8d0eadc697edd8912c2749e5c87c045892060540a",
+    "src/generated/example/event_api/apis/events_api.py": "8464e531e81478b86348966f9db502ebede4965e7aff5d1455d8e99d3d17262b",
+    "src/generated/example/event_api/apis/events_api_base.py": "05911b4e775596fa72ca5a51a9ec4df19b5c81f931537ac708843da50d92d0e9",
+    "src/generated/example/event_api/app_factory.py": "3c2668134df689529b8a450e4c1ac5dc599cc8cdee2f2e334a90c9997e68de39",
+    "src/generated/example/event_api/app_services.py": "1592f82c0618bda4b63e839434484a0213ebe0c823ea4290caa2515e733a10df",
+    "src/generated/example/event_api/model_validation.py": "1ca412d4e339ff3cc48c3e1f28a0035f8bb5003bd3c411cdea15c2c10746cd59",
+    "src/generated/example/event_api/operation_bindings.py": "0ea3e511b9c9efe338d076ccfdc365ef6cb4218468e5a25036bfece3b40cdca9",
+    "src/generated/example/event_api/websocket_routes.py": "0e0b18341ec01ab6f52a799bd38602a54de5eb1fca262daedaca1f842a1bc901",
+    "src/generated/example/event_created.py": "377454acdc80ad33f510d9e846ad5e6371aeebac014d0785265ea956e267bd82",
+    "src/generated/example/event_deleted.py": "3856677bfa8d3f75add5021c139b1ed6276c5fea910a88ff5b59efd15849a347",
+    "src/generated/example/event_list.py": "eedb864b2d0736b9691e189cef85305fc679e47a47b95c3fbfd268f2411f9c6f",
+    "src/generated/example/list_events200.py": "548c928f31af67acbe26684044c2f813dd2765e0340084eab018881ab514aa9e",
+    "src/generated/smithplates/codegen/http/bindings.py": "e75609ac4753d324b71b9cb9ce2e3efd0a55eb703a6f9d8f290f6b5437280fe2",
+    "src/generated/smithplates/codegen/http/body_validation.py": "7b8144c2344eef107ca84c7744a2f186948322251117423d1fdc42a26af1667d",
+    "src/generated/smithplates/codegen/http/http_problem.py": "f458fdb5c576091118e2326f6a5adf57947cb1987b4b4527d9a58d4de9284171",
+    "src/generated/smithplates/codegen/http/request_validation.py": "8a0e4c7a6b53eb8c8f883671cd9baf16f4b3597753e003267a949af2296bd86a",
+    "src/generated/smithplates/codegen/http/server_auth.py": "a697d1427e49e1f2a3ec30690e1906d5c199b4722dcdd21b2a48bab6db2d5f26"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "python": {
+    "http": {
+      "server": {
+        "webFramework": "fastapi",
+        "validation": {
+          "extra_fields": "forbid"
+        }
+      },
+      "client": {
+        "httpLibrary": "httpx"
+      },
+      "outputs": [
+        {
+          "sourceOutputDir": "src/generated",
+          "testOutputDir": "test"
+        }
+      ]
+    }
+  }
+}

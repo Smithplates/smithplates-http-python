@@ -1,0 +1,24 @@
+[package]
+name = "smithplates-http-python"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+license = "MIT"
+description = "Generate Pydantic models, FastAPI servers and HTTPX or HTTPX2 clients from Smithy"
+repository = "https://github.com/Smithplates/smithplates-http-python"
+publish = false
+
+[dependencies]
+askama = { version = "=0.16.1", default-features = false, features = ["derive", "std"] }
+regex = "1"
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
+smithplates-http-core = { git = "https://github.com/Smithplates/smithplates-http-core.git", rev = "e7337acff04db993b91aa7af90d889414c7a7397" }
+
+[build-dependencies]
+smithplates-codegen-assets = { git = "https://github.com/Smithplates/smithplates-codegen-core.git", rev = "04f21b26d62fc2afb1b004db53d2ec7bda6b12f9" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"

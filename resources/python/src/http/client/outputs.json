@@ -1,0 +1,113 @@
+{
+  "shared": [
+    {
+      "id": "python.http.client.auth",
+      "artifactKind": "src",
+      "template": "client_auth.py",
+      "outputPath": "smithplates/codegen/http/client_auth.py",
+      "binding": { "type": "once" }
+    },
+    {
+      "id": "python.http.client.model_validation",
+      "artifactKind": "src",
+      "template": "models/model_validation.ssp",
+      "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/model_validation.py",
+      "binding": { "type": "service" }
+    },
+    {
+      "id": "python.http.client.operation_bindings",
+      "artifactKind": "src",
+      "template": "operation_bindings.ssp",
+      "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/client/operation_bindings.py",
+      "binding": { "type": "service" }
+    },
+    {
+      "id": "python.http.client.client_response",
+      "artifactKind": "src",
+      "template": "client_response.ssp",
+      "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/client/client_response.py",
+      "binding": { "type": "service" }
+    },
+    {
+      "id": "python.http.client.clients_init",
+      "artifactKind": "src",
+      "template": "__init__.ssp",
+      "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/client/__init__.py",
+      "binding": { "type": "service" }
+    },
+    {
+      "id": "python.http.client.websocket_client",
+      "artifactKind": "src",
+      "template": "websocket_client.ssp",
+      "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/client/websocket_client.py",
+      "binding": { "type": "service" }
+    }
+  ],
+  "defaultVariant": "httpx",
+  "variants": {
+    "httpx": [
+      {
+        "id": "python.http.client.client_registry",
+        "artifactKind": "src",
+        "template": "client_registry.ssp",
+        "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/client/client_registry.py",
+        "binding": { "type": "service" }
+      },
+      {
+        "id": "python.http.client.httpx.route_group_client",
+        "artifactKind": "src",
+        "template": "httpx/route_group_client.ssp",
+        "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/client/{{tagName}}_client.py",
+        "binding": { "type": "operation", "filters": ["tagged"], "groupBy": "tag" }
+      }
+    ],
+    "httpx.sync": [
+      {
+        "id": "python.http.client.httpx.sync_client_registry",
+        "artifactKind": "src",
+        "template": "httpx/sync_client_registry.ssp",
+        "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/client/sync_client_registry.py",
+        "binding": { "type": "service" }
+      },
+      {
+        "id": "python.http.client.httpx.sync_route_group_client",
+        "artifactKind": "src",
+        "template": "httpx/sync_route_group_client.ssp",
+        "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/client/{{tagName}}_sync_client.py",
+        "binding": { "type": "operation", "filters": ["tagged"], "groupBy": "tag" }
+      }
+    ],
+    "httpx2": [
+      {
+        "id": "python.http.client.client_registry",
+        "artifactKind": "src",
+        "template": "client_registry.ssp",
+        "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/client/client_registry.py",
+        "binding": { "type": "service" }
+      },
+      {
+        "id": "python.http.client.httpx2.route_group_client",
+        "artifactKind": "src",
+        "template": "httpx/route_group_client.ssp",
+        "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/client/{{tagName}}_client.py",
+        "binding": { "type": "operation", "filters": ["tagged"], "groupBy": "tag" }
+      }
+    ],
+    "httpx2.sync": [
+      {
+        "id": "python.http.client.httpx2.sync_client_registry",
+        "artifactKind": "src",
+        "template": "httpx/sync_client_registry.ssp",
+        "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/client/sync_client_registry.py",
+        "binding": { "type": "service" }
+      },
+      {
+        "id": "python.http.client.httpx2.sync_route_group_client",
+        "artifactKind": "src",
+        "template": "httpx/sync_route_group_client.ssp",
+        "outputPath": "{{smithyNamespaceDir}}/{{serviceModuleName}}/client/{{tagName}}_sync_client.py",
+        "binding": { "type": "operation", "filters": ["tagged"], "groupBy": "tag" }
+      }
+    ]
+  }
+}

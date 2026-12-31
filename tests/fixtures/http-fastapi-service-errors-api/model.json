@@ -1,0 +1,129 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#GetWidget": {
+      "type": "operation",
+      "input": {
+        "target": "example#GetWidgetInput"
+      },
+      "output": {
+        "target": "example#WidgetOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/v1/widgets/{id}",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "v1_widgets"
+        ]
+      }
+    },
+    "example#GetWidgetInput": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#InternalWidgetError": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#error": "server",
+        "smithy.api#httpError": 500
+      }
+    },
+    "example#ListWidgets": {
+      "type": "operation",
+      "input": {
+        "target": "smithy.api#Unit"
+      },
+      "output": {
+        "target": "example#WidgetListOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/v1/widgets",
+          "code": 200
+        },
+        "smithy.api#tags": [
+          "v1_widgets"
+        ]
+      }
+    },
+    "example#WidgetApi": {
+      "type": "service",
+      "version": "1",
+      "operations": [
+        {
+          "target": "example#GetWidget"
+        },
+        {
+          "target": "example#ListWidgets"
+        }
+      ],
+      "errors": [
+        {
+          "target": "example#InternalWidgetError"
+        },
+        {
+          "target": "example#WidgetNotFound"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {},
+        "smithy.api#documentation": "Golden case: service-level @httpError codegen (error models, api_exceptions,\napi_exception_handler, app_factory exception registration) and Unit operation input."
+      }
+    },
+    "example#WidgetListOutput": {
+      "type": "structure",
+      "members": {
+        "items": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#WidgetNotFound": {
+      "type": "structure",
+      "members": {},
+      "traits": {
+        "smithplates.codegen.http#httpProblem": {
+          "type": "https://example.com/errors/widget-not-found",
+          "title": "Widget not found",
+          "detail": "The requested widget does not exist.",
+          "code": 404
+        },
+        "smithy.api#error": "client"
+      }
+    },
+    "example#WidgetOutput": {
+      "type": "structure",
+      "members": {
+        "id": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}

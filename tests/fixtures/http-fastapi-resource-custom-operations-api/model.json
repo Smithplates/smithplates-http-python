@@ -1,0 +1,217 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "example#Asset": {
+      "type": "resource",
+      "identifiers": {
+        "projectId": {
+          "target": "smithy.api#String"
+        },
+        "assetId": {
+          "target": "smithy.api#String"
+        }
+      },
+      "read": {
+        "target": "example#GetProjectAsset"
+      },
+      "operations": [
+        {
+          "target": "example#GetProjectAssetContent"
+        },
+        {
+          "target": "example#ListAssetEvents"
+        }
+      ]
+    },
+    "example#AssetEventListOutput": {
+      "type": "structure",
+      "members": {
+        "items": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#AssetOutput": {
+      "type": "structure",
+      "members": {
+        "assetId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#GetProjectAsset": {
+      "type": "operation",
+      "input": {
+        "target": "example#GetProjectAssetInput"
+      },
+      "output": {
+        "target": "example#AssetOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/projects/{projectId}/assets/{assetId}",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "project_assets"
+        ]
+      }
+    },
+    "example#GetProjectAssetContent": {
+      "type": "operation",
+      "input": {
+        "target": "example#GetProjectAssetContentInput"
+      },
+      "output": {
+        "target": "example#Redirect"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/projects/{projectId}/assets/{assetId}/content",
+          "code": 302
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "project_assets"
+        ]
+      }
+    },
+    "example#GetProjectAssetContentInput": {
+      "type": "structure",
+      "members": {
+        "projectId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "assetId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#GetProjectAssetInput": {
+      "type": "structure",
+      "members": {
+        "projectId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "assetId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#ListAssetEvents": {
+      "type": "operation",
+      "input": {
+        "target": "example#ListAssetEventsInput"
+      },
+      "output": {
+        "target": "example#AssetEventListOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/projects/{projectId}/assets/{assetId}/events",
+          "code": 200
+        },
+        "smithy.api#readonly": {},
+        "smithy.api#tags": [
+          "project_assets"
+        ]
+      }
+    },
+    "example#ListAssetEventsInput": {
+      "type": "structure",
+      "members": {
+        "projectId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "assetId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "example#Project": {
+      "type": "resource",
+      "identifiers": {
+        "projectId": {
+          "target": "smithy.api#String"
+        }
+      },
+      "resources": [
+        {
+          "target": "example#ProjectAssets"
+        }
+      ]
+    },
+    "example#ProjectApi": {
+      "type": "service",
+      "version": "1",
+      "resources": [
+        {
+          "target": "example#Project"
+        }
+      ],
+      "traits": {
+        "smithplates.codegen.http#httpService": {},
+        "smithy.api#documentation": "Golden case: Smithy `resource operations: [...]` bindings on deeply nested resources."
+      }
+    },
+    "example#ProjectAssets": {
+      "type": "resource",
+      "identifiers": {
+        "projectId": {
+          "target": "smithy.api#String"
+        }
+      },
+      "resources": [
+        {
+          "target": "example#Asset"
+        }
+      ]
+    },
+    "example#Redirect": {
+      "type": "structure",
+      "members": {
+        "url": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "Location",
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  }
+}

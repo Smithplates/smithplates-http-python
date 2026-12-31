@@ -1,0 +1,32 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "",
+  "files": {
+    "src/generated/example/__init__.py": "5b5bcbe11a0751be3ce3b17d53a48d207dce8c34e64f38ff3cdbaad8bdde1366",
+    "src/generated/example/auth_api/client/__init__.py": "5b5bcbe11a0751be3ce3b17d53a48d207dce8c34e64f38ff3cdbaad8bdde1366",
+    "src/generated/example/auth_api/client/auth_client.py": "0750d9f6f2865c988ee131d78ada5f51183ba586ae26c29fdb0f21d2bcb838dc",
+    "src/generated/example/auth_api/client/auth_sync_client.py": "2a91709f53155b7e10d8d6d4ba9c79cbc4d79047d6641be5744b56f906255a43",
+    "src/generated/example/auth_api/client/client_registry.py": "dfb8331f13ce947c4fd8641d6272804572969ecba6bfc56ee4f0761987653254",
+    "src/generated/example/auth_api/client/client_response.py": "607d4a9a1c539c20591f2702cf7165aaad9ffa37b1735ce4abec178deb9c1e99",
+    "src/generated/example/auth_api/client/operation_bindings.py": "53e8039ddedcbfdc817d2a6652b87a40e2bbb161b54756e10ff7e294bc10ff4f",
+    "src/generated/example/auth_api/client/sync_client_registry.py": "9accd6cdd125356737c36ab6ff1041372c75a31f989962fb99e2c603700b3b1c",
+    "src/generated/example/auth_api/client/websocket_client.py": "a74256bc39aacfdf5ea06db1f890311bf922b85af6b7145ddfe9265dbe958966",
+    "src/generated/example/auth_api/model_validation.py": "1ca412d4e339ff3cc48c3e1f28a0035f8bb5003bd3c411cdea15c2c10746cd59",
+    "src/generated/example/auth_output.py": "79319014cb920d87d59d2e0fcfbc62836549d8d42c49772f5a642aa2e7d82b09",
+    "src/generated/example/query_auth_api/client/__init__.py": "5b5bcbe11a0751be3ce3b17d53a48d207dce8c34e64f38ff3cdbaad8bdde1366",
+    "src/generated/example/query_auth_api/client/client_registry.py": "1c2bccb08fae63ef20dfa8eb59fa0a632e2415433c3e1b0fd19a3ee460444b6d",
+    "src/generated/example/query_auth_api/client/client_response.py": "e23162a5d252de9745bd511e6575b23501fc73f875c77665b15c7ac4159373c7",
+    "src/generated/example/query_auth_api/client/operation_bindings.py": "ecf44dd08233aeea99045a593a734d4d9a1bae39c7b7faf4c341874623f3011d",
+    "src/generated/example/query_auth_api/client/query_auth_client.py": "dda0b5dedd386479eb8f10c62f9cb5105c72e9c48bd4450a03a66d8150f34418",
+    "src/generated/example/query_auth_api/client/query_auth_sync_client.py": "c4ba9a982d83cd35bcf060f39504959ca5367f7647842cb3205d3d4b714137c9",
+    "src/generated/example/query_auth_api/client/sync_client_registry.py": "26153766cbaa055e493f5f4a3a76d4a3f0dd9d4de2a7a6c8c83e4b4d9dda8804",
+    "src/generated/example/query_auth_api/client/websocket_client.py": "b3599313166ecc13e1cc9040608e9cbad534e9505888f150cda59a403da78430",
+    "src/generated/example/query_auth_api/model_validation.py": "1ca412d4e339ff3cc48c3e1f28a0035f8bb5003bd3c411cdea15c2c10746cd59",
+    "src/generated/example/query_input.py": "5dbec5fa7a5d5d327ba7ff2a6d68b464bfaee63231040c811ab35ef3e5d2fc10",
+    "src/generated/example/request_input.py": "8cf5be305d2328e23af915cd0ab02627dacf2dbe4055a51cd8651b953bb95ff6",
+    "src/generated/smithplates/codegen/http/bindings.py": "e75609ac4753d324b71b9cb9ce2e3efd0a55eb703a6f9d8f290f6b5437280fe2",
+    "src/generated/smithplates/codegen/http/client_auth.py": "25194c4ce424ecf26fd96f0e9ff82226eff81b96e38bbc4c99c1789d51ed10e9",
+    "src/generated/smithplates/codegen/http/http_problem.py": "f458fdb5c576091118e2326f6a5adf57947cb1987b4b4527d9a58d4de9284171"
+  }
+}
