@@ -45,9 +45,13 @@ the server and both client modes in one package:
   and `forbid`. `client: {}` selects async HTTPX. Choose `httpx` or `httpx2`
   with `async`, `sync`, or `both`.
 - `python.openTelemetry` accepts `enabled`, `traces` and `metrics`. Each
-  side can override individual flags in its own `openTelemetry` block. The
-  shared code generator supplies the runtime helpers. Applications configure
-  providers.
+  side can override individual flags in its own `openTelemetry` block. This
+  provider owns the runtime helpers in
+  `resources/python/src/http/telemetry/`; the shared `_otel.py` helper stays
+  byte-identical to the SQL provider copy. Identical generated paths are
+  emitted once and conflicting content is rejected. Mixed HTTP+SQL aggregate
+  verification and pin cutover are tracked in Smithplates/Smithplates#278.
+  Applications configure providers.
 - `rootNamespace` defaults to `generated`. Set `modelsPackageName` to
   override shared model imports. A side's `packageName` changes service imports.
 - To split packages, set `http.namespacePackages` to `true`. Give each entry

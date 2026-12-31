@@ -2,7 +2,7 @@
 use serde_json::{Value, json};
 use smithplates_http_python::{BACKEND, generate};
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet},
     fs,
     io::Write,
     path::{Path, PathBuf},
@@ -157,6 +157,168 @@ fn standalone_matches_the_registered_backend_including_warnings() {
     assert!(actual.keys().eq(expected.artifacts.keys()));
     for (path, bytes) in expected.artifacts {
         assert!(actual[&path] == bytes, "changed output: {}", path.display());
+    }
+}
+
+#[test]
+fn http_telemetry_assets_are_provider_owned_and_preserve_signal_variants() {
+    let asset = BACKEND.asset;
+    for file in [
+        "outputs.json",
+        "_otel.py",
+        "_otel_http.py",
+        "_otel_websocket.py",
+        "_otel_server.py",
+    ] {
+        assert!(
+            asset(&format!("python/src/http/telemetry/{file}")).is_some(),
+            "missing provider telemetry asset {file}"
+        );
+    }
+    for file in [
+        "_otel.py",
+        "_otel_db.py",
+        "_otel_db_metrics.py",
+        "_otel_http.py",
+        "_otel_websocket.py",
+        "_otel_server.py",
+        "outputs.json",
+    ] {
+        assert!(
+            asset(&format!("python/src/telemetry/{file}")).is_none(),
+            "legacy core telemetry asset {file}"
+        );
+    }
+    let directory =
+        smithplates_http_core::deck::Directory::Builtin("python/src/http/telemetry".into(), asset);
+    let server = directory
+        .load()
+        .unwrap()
+        .expand(
+            &directory,
+            "server",
+            &["http".into(), "server".into()],
+            true,
+        )
+        .unwrap();
+    assert_eq!(
+        server
+            .iter()
+            .map(|artifact| (artifact.id.as_str(), artifact.path.as_str()))
+            .collect::<Vec<_>>(),
+        [
+            ("python.telemetry.core", "smithplates/codegen/_otel.py"),
+            ("python.telemetry.http", "smithplates/codegen/_otel_http.py"),
+            (
+                "python.telemetry.websocket",
+                "smithplates/codegen/_otel_websocket.py"
+            ),
+            (
+                "python.telemetry.server",
+                "smithplates/codegen/_otel_server.py"
+            ),
+        ]
+    );
+    let client = directory
+        .load()
+        .unwrap()
+        .expand(&directory, "client", &["http".into()], true)
+        .unwrap();
+    assert_eq!(
+        client
+            .iter()
+            .map(|artifact| artifact.id.as_str())
+            .collect::<Vec<_>>(),
+        [
+            "python.telemetry.core",
+            "python.telemetry.http",
+            "python.telemetry.websocket"
+        ]
+    );
+
+    let root = tempfile::tempdir().unwrap();
+    let model = catalog();
+    let generate = |global: Value, server: Value, client: Value| {
+        let config = json!({"python":{"openTelemetry":global,"http":{
+            "server":server,"client":client,
+            "outputs":[{"sourceOutputDir":"src/generated","testOutputDir":"tests"}]
+        }}});
+        generate(&model, &config, root.path()).unwrap()
+    };
+    let dir = Path::new("src/generated/smithplates/codegen");
+    let files = |out: &smithplates_http_core::Generation| {
+        out.artifacts
+            .keys()
+            .filter_map(|path| path.strip_prefix(dir).ok())
+            .map(|path| path.to_string_lossy().into_owned())
+            .filter(|path| path.starts_with("_otel"))
+            .collect::<BTreeSet<_>>()
+    };
+    let all = BTreeSet::from([
+        "_otel.py".to_string(),
+        "_otel_http.py".to_string(),
+        "_otel_server.py".to_string(),
+        "_otel_websocket.py".to_string(),
+    ]);
+    let client_only = BTreeSet::from([
+        "_otel.py".to_string(),
+        "_otel_http.py".to_string(),
+        "_otel_websocket.py".to_string(),
+    ]);
+    for (global, server, client, expected) in [
+        (
+            json!({"enabled":false}),
+            json!({}),
+            json!({}),
+            BTreeSet::new(),
+        ),
+        (json!({"enabled":true}), json!({}), json!({}), all.clone()),
+        (
+            json!({"enabled":true,"metrics":false}),
+            json!({}),
+            json!({}),
+            all.clone(),
+        ),
+        (
+            json!({"enabled":true,"traces":false}),
+            json!({}),
+            json!({}),
+            all.clone(),
+        ),
+        (
+            json!({"enabled":true,"traces":false,"metrics":false}),
+            json!({}),
+            json!({}),
+            BTreeSet::new(),
+        ),
+        (
+            json!({"enabled":true}),
+            json!({"openTelemetry":{"enabled":false}}),
+            json!({}),
+            client_only.clone(),
+        ),
+        (
+            json!({"enabled":true}),
+            json!({}),
+            json!({"openTelemetry":{"enabled":false}}),
+            all.clone(),
+        ),
+        (
+            json!({"enabled":false}),
+            json!({}),
+            json!({"openTelemetry":{"enabled":true}}),
+            client_only.clone(),
+        ),
+    ] {
+        let out = generate(global, server, client);
+        assert_eq!(files(&out), expected);
+        for file in expected {
+            let path = Path::new("src/generated/smithplates/codegen").join(&file);
+            assert_eq!(
+                out.artifacts[&path],
+                asset(&format!("python/src/http/telemetry/{file}")).unwrap()
+            );
+        }
     }
 }
 

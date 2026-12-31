@@ -17,8 +17,8 @@ use serde_json::Value;
 use smithplates_http_core::model;
 pub use smithplates_http_core::strategy::{fresh_avoiding, variant};
 use smithplates_http_core::{
-    self as core_http, Backend, Renderer, Strategy, View, expose, external, external::Programs,
-    http_validate as http, name, namespace, planner,
+    self as core_http, Backend, Renderer, Strategy, TelemetryDeck, View, expose, external,
+    external::Programs, http_validate as http, name, namespace, planner,
 };
 use std::{collections::BTreeSet, path::Path};
 
@@ -96,6 +96,16 @@ impl<'a> Cache<'a> {
 }
 
 impl Renderer for Cache<'_> {
+    fn telemetry(&self, settings: &Value, role: &str) -> Option<TelemetryDeck> {
+        core_http::settings::instrumented(settings, role).then_some(TelemetryDeck {
+            directory: "python/src/http/telemetry",
+            signals: match role {
+                "server" => &["http", "server"],
+                _ => &["http"],
+            },
+        })
+    }
+
     fn strategy(&self, model: &Value) -> Result<Option<Strategy>, String> {
         Ok(Some(python_strategy(model)?))
     }
