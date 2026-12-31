@@ -14,6 +14,7 @@ def validate(model_type: type[object] | UnionType, value: object) -> object:
 
 
 item = Item(title="book", count=2)
+assert item.data is None and item.created is None
 assert validate(Item, {"title": "book", "count": 2}) == item
 assert validate(Item | int, {"title": "book", "count": 2}) == item
 assert validate(Item | int, "42") == 42

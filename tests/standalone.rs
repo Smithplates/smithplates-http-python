@@ -62,6 +62,34 @@ fn settings() -> Value {
 }
 
 #[test]
+fn websocket_multipart_errors_prevent_client_publication() {
+    let mut model: Value = serde_json::from_str(include_str!("requests.json")).unwrap();
+    model["shapes"]["example#Upload"]["traits"]["smithplates.codegen.http#websocket"] = json!({});
+    let root = tempfile::tempdir().unwrap();
+    for library in ["httpx", "httpx2"] {
+        let config = json!({"python":{"http":{
+            "client":{"httpLibrary":library},
+            "outputs":[{"sourceOutputDir":"src","testOutputDir":"tests"}]
+        }}});
+        generate(&model, &config, root.path()).unwrap();
+        for (target, reason) in [
+            ("smithy.api#Blob", "required string route member 'fileName'"),
+            ("smithy.api#String", "non-streaming blob payload"),
+        ] {
+            let mut invalid = model.clone();
+            let members = &mut invalid["shapes"]["example#UploadInput"]["members"];
+            members.as_object_mut().unwrap().remove("fileName");
+            members["data"]["target"] = target.into();
+            let result = invoke(&invalid, &config, root.path(), &["--output", "out"]);
+            assert!(!result.status.success());
+            let error = String::from_utf8_lossy(&result.stderr);
+            assert!(error.contains(reason), "{error}");
+            assert!(!root.path().join("out").exists());
+        }
+    }
+}
+
+#[test]
 fn multipart_filenames_must_be_supplied_by_the_caller() {
     let mut model: Value = serde_json::from_str(include_str!("requests.json")).unwrap();
     let mut config = settings();

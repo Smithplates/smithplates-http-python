@@ -20,7 +20,9 @@
       "type": "structure",
       "members": {
         "title": {"target": "smithy.api#String", "traits": {"smithy.api#required": {}}},
-        "count": {"target": "smithy.api#Integer"}
+        "count": {"target": "smithy.api#Integer"},
+        "data": {"target": "smithy.api#Blob", "traits": {"smithy.api#required": {}, "smithy.api#default": ""}},
+        "created": {"target": "smithy.api#Timestamp", "traits": {"smithy.api#required": {}, "smithy.api#default": 0}}
       }
     }
   }

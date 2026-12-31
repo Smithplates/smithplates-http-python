@@ -354,10 +354,7 @@ impl<'a> Module<'a> {
         }
     }
 
-    fn default(&self, key: &str, m: &Member<'_>) -> Result<Option<String>, String> {
-        let Some(value) = http::effective_default(m.member, m.shape) else {
-            return Ok(None);
-        };
+    fn default(&self, key: &str, m: &Member<'_>, value: &Value) -> Result<Option<String>, String> {
         let default = match (m.kind, value) {
             ("map", Value::Object(items)) if items.is_empty() => {
                 return Ok(Some("default_factory=dict".into()));
@@ -445,9 +442,15 @@ impl<'a> Module<'a> {
         let mut shadowed = Names::new();
         for (key, member) in &self.fields {
             let explicit = has(member.member, "smithplates.codegen.http#explicitNull");
-            let default = self.default(key, member)?;
-            let optional =
-                explicit || (default.is_none() && !has(member.member, "smithy.api#required"));
+            let effective = http::effective_default(member.member, member.shape);
+            let default = match effective {
+                Some(value) => self.default(key, member, value)?,
+                None => None,
+            };
+            // Blob and timestamp defaults allow omission even without a Python literal.
+            let optional = explicit
+                || (default.is_none()
+                    && (effective.is_some() || !has(member.member, "smithy.api#required")));
             let (attr, alias) = self.attribute(key, member.member);
             let mut args = if explicit {
                 "...".into()

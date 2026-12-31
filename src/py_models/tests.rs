@@ -57,6 +57,21 @@ fn generate(mut shapes: Value, http: Value, id: &str) -> Result<String, String> 
 }
 
 #[test]
+fn inherited_defaults_allow_omission_until_cancelled() {
+    let shapes = json!({
+        "test#Time":{"type":"timestamp","traits":{"smithy.api#default":0}},
+        "test#Post":{"output":{"target":"test#Result"}},
+        "test#Result":{"type":"structure","members":{
+            "created":{"target":"test#Time","traits":{"smithy.api#required":{}}},
+            "modified":{"target":"test#Time","traits":{"smithy.api#required":{},"smithy.api#default":null}}
+        }}
+    });
+    let source = generate(shapes, json!({"client":{}}), "test#Result").unwrap();
+    assert!(source.contains("created: datetime | None = Field(default=None)"));
+    assert!(source.contains("modified: datetime = Field(...)"));
+}
+
+#[test]
 fn request_exports_follow_each_outputs_model_selection() {
     let projection = json!({"smithy":"2.0","shapes":{
         "test#Api":{"type":"service","version":"1","traits":{(model::HTTP):{}},
