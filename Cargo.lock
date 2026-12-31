@@ -281,12 +281,12 @@ dependencies = [
 [[package]]
 name = "smithplates-codegen-assets"
 version = "0.1.0"
-source = "git+https://github.com/Smithplates/smithplates-codegen-core.git?rev=4831cfdf6cab910e8b1ba400a96d2c80c0c13d4d#4831cfdf6cab910e8b1ba400a96d2c80c0c13d4d"
+source = "git+https://github.com/Smithplates/smithplates-codegen-core.git?rev=90e8e76c9412745db47762f2975d59bb370ba594#90e8e76c9412745db47762f2975d59bb370ba594"
 
 [[package]]
 name = "smithplates-codegen-core"
 version = "0.1.0"
-source = "git+https://github.com/Smithplates/smithplates-codegen-core.git?rev=4831cfdf6cab910e8b1ba400a96d2c80c0c13d4d#4831cfdf6cab910e8b1ba400a96d2c80c0c13d4d"
+source = "git+https://github.com/Smithplates/smithplates-codegen-core.git?rev=90e8e76c9412745db47762f2975d59bb370ba594#90e8e76c9412745db47762f2975d59bb370ba594"
 dependencies = [
  "askama",
  "askama_parser",
@@ -298,7 +298,7 @@ dependencies = [
 [[package]]
 name = "smithplates-http-core"
 version = "0.1.0"
-source = "git+https://github.com/Smithplates/smithplates-http-core.git?rev=567571f3d77a287f9721143c141fbaba7f9e5088#567571f3d77a287f9721143c141fbaba7f9e5088"
+source = "git+https://github.com/Smithplates/smithplates-http-core.git?rev=a371ae67a61f42c8c1ad944e651a9d75629c960a#a371ae67a61f42c8c1ad944e651a9d75629c960a"
 dependencies = [
  "serde_json",
  "smithplates-codegen-core",
@@ -320,7 +320,7 @@ dependencies = [
 [[package]]
 name = "smithplates-http-traits"
 version = "0.1.0"
-source = "git+https://github.com/Smithplates/smithplates-http-core.git?rev=567571f3d77a287f9721143c141fbaba7f9e5088#567571f3d77a287f9721143c141fbaba7f9e5088"
+source = "git+https://github.com/Smithplates/smithplates-http-core.git?rev=a371ae67a61f42c8c1ad944e651a9d75629c960a#a371ae67a61f42c8c1ad944e651a9d75629c960a"
 dependencies = [
  "serde_json",
 ]
