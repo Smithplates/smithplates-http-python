@@ -13,14 +13,14 @@ mod resources {
 }
 
 use serde_json::Value;
+#[cfg(test)]
+use smithplates_http_core::model;
 pub use smithplates_http_core::strategy::{fresh_avoiding, variant};
 use smithplates_http_core::{
-    self as core_http, Backend, Renderer, View, expose, external, external::Programs,
+    self as core_http, Backend, Renderer, Strategy, View, expose, external, external::Programs,
     http_validate as http, name, namespace, planner,
 };
-#[cfg(test)]
-use smithplates_http_core::{Strategy, model};
-use std::path::Path;
+use std::{collections::BTreeSet, path::Path};
 
 /// Renderer and embedded Python HTTP assets.
 pub const BACKEND: Backend = Backend {
@@ -29,6 +29,45 @@ pub const BACKEND: Backend = Backend {
     http_page: resources::http_page,
     renderer: |model| Box::new(Cache::new(model)),
 };
+
+/// Resolve Python HTTP model class and module names for one projection.
+pub fn python_strategy(model: &Value) -> Result<Strategy, String> {
+    let mut strategy = Strategy::new("python")?;
+    let shapes = model["shapes"].as_object().ok_or("missing shapes")?;
+    if !shapes
+        .keys()
+        .map(|id| name(id))
+        .any(|s| matches!(s, "__name__" | "__file__") || s.eq_ignore_ascii_case("__path__"))
+    {
+        return Ok(strategy);
+    }
+    // Reserve both classes and modules before applying service filters.
+    let mut classes = BTreeSet::new();
+    let mut files = BTreeSet::new();
+    for (id, shape) in shapes {
+        if matches!(
+            shape["type"].as_str(),
+            Some("structure" | "union" | "enum" | "intEnum")
+        ) {
+            classes.insert(strategy.base_class(name(id)));
+            files.insert(strategy.base_file(name(id)));
+        }
+    }
+    for key in ["__name__", "__file__"] {
+        if classes.contains(key) {
+            let class = fresh_avoiding(format!("Model{key}"), |s| classes.contains(s));
+            strategy.rename_class(key, class);
+        }
+    }
+    // Importing __path__.py replaces the package's search path.
+    if files.contains("__path__.py") {
+        let stem = fresh_avoiding("model__path__".into(), |stem| {
+            files.contains(&format!("{stem}.py"))
+        });
+        strategy.rewrite_file("__path__.py", format!("{stem}.py"));
+    }
+    Ok(strategy)
+}
 
 /// Generate files in memory. `settings` contains the `python` language block.
 /// Relative paths to external templates resolve against `root`.
@@ -57,6 +96,10 @@ impl<'a> Cache<'a> {
 }
 
 impl Renderer for Cache<'_> {
+    fn strategy(&self, model: &Value) -> Result<Option<Strategy>, String> {
+        Ok(Some(python_strategy(model)?))
+    }
+
     fn render(&mut self, v: &View<'_>, programs: &mut Programs<'_>) -> Result<String, String> {
         match (v.role, v.template) {
             ("models", _) | (_, "models/model_validation.ssp") => {
@@ -92,4 +135,31 @@ fn planned<'a>(v: &View<'a>) -> Result<Programs<'a>, String> {
         plan.operations.into_iter().map(|op| (op.id, op)).collect(),
     );
     Ok(programs)
+}
+
+#[cfg(test)]
+mod strategy_tests {
+    use super::python_strategy;
+    use serde_json::json;
+
+    #[test]
+    fn escapes_the_resolved_package_path_filename() {
+        let mut model = json!({"shapes":{"sample#__Path__":{"type":"structure"}}});
+        let http = python_strategy(&model).unwrap();
+        assert_eq!(http.file("__Path__"), "model__path__.py");
+        assert_eq!(http.class("__Path__"), "__Path__");
+        assert_eq!(http.file("__other__"), "__other__.py");
+        assert_eq!(
+            smithplates_http_core::Strategy::new("python")
+                .unwrap()
+                .file("__Path__"),
+            "__path__.py"
+        );
+
+        model["shapes"]["sample#Model__Path__"] = json!({"type":"union"});
+        model["shapes"]["other#Model__path___"] = json!({"type":"enum"});
+        let http = python_strategy(&model).unwrap();
+        assert_eq!(http.file("__Path__"), "model__path____.py");
+        assert_eq!(http.file("Model__Path__"), "model__path__.py");
+    }
 }

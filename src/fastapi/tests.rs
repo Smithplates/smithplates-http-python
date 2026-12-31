@@ -1,5 +1,5 @@
 use super::*;
-use crate::{Strategy, model};
+use crate::{model, python_strategy};
 use serde_json::json;
 use std::path::Path;
 
@@ -41,7 +41,7 @@ fn generate(shapes: &Value, settings: &Value, template: &str) -> String {
         template,
         id: "",
         package: "server.v2",
-        strategy: &Strategy::python_http(&model).unwrap(),
+        strategy: &python_strategy(&model).unwrap(),
         root: Path::new("."),
     };
     crate::external::compare_pages(view, |v, _: &mut ()| {
