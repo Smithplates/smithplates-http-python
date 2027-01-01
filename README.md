@@ -4,6 +4,32 @@ Generate FastAPI servers, HTTPX or HTTPX2 clients, and shared Pydantic models
 from a projected Smithy 2.0 JSON AST. The Rust executable and library use the
 same HTTP planner, checked operations and templates.
 
+## Standalone package prerequisites
+
+A standalone release depends only on the HTTP feature-core model package, not
+the aggregate `Smithplates/Smithplates` package or CLI:
+
+- Model package: `Smithplates/smithplates-http-core:v0.1.0`
+  (`smithplates-http-models` 0.1.0), containing the three HTTP trait models
+  imported before Smithy projection:
+  `smithplates.codegen.http.client-bindings.smithy`,
+  `smithplates.codegen.http.model-policies.smithy` and
+  `smithplates.codegen.http.smithy`.
+- Runtime libraries stay separate application prerequisites: Python 3.12,
+  Pydantic 2 and the selected HTTP library; FastAPI for servers, `websockets`
+  for WebSocket clients and `opentelemetry-api` for telemetry. Building the
+  standalone executable requires Rust 1.101.0.
+- The package installs only the `smithplates-http-python` executable. It does
+  not install or run the aggregate `smithplates` CLI and reads projected
+  Smithy 2.0 JSON on stdin.
+
+Keep the provider version, `Smithplates/smithplates-http-core:v0.1.0` and
+runtime pins aligned. To upgrade or roll back, replace the provider executable
+and matching model package together, then regenerate into a fresh output
+directory and compare before switching. Never mix model package versions or
+depend on `Smithplates/Smithplates`. Releases use only the guarded `Release`
+workflow after maintainer approval; do not tag or publish from a local branch.
+
 ## Run the generator
 
 Build with Rust 1.101.0. From the repository root:
