@@ -25,10 +25,18 @@ use std::{collections::BTreeSet, path::Path};
 /// Renderer and embedded Python HTTP assets.
 pub const BACKEND: Backend = Backend {
     language: "python",
-    asset: resources::asset,
+    asset,
     http_page: resources::http_page,
     renderer: |model| Box::new(Cache::new(model)),
 };
+
+// Custom decks can still refer to the original telemetry classpath.
+fn asset(key: &str) -> Option<&'static [u8]> {
+    if let Some(name) = key.strip_prefix("python/src/telemetry/") {
+        return resources::asset(&format!("python/src/http/telemetry/{name}"));
+    }
+    resources::asset(key)
+}
 
 /// Resolve Python HTTP model class and module names for one projection.
 pub fn python_strategy(model: &Value) -> Result<Strategy, String> {

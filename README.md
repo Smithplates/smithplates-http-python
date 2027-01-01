@@ -75,8 +75,8 @@ the server and both client modes in one package:
   provider owns the runtime helpers in
   `resources/python/src/http/telemetry/`; the shared `_otel.py` helper stays
   byte-identical to the SQL provider copy. Identical generated paths are
-  emitted once and conflicting content is rejected. Mixed HTTP+SQL aggregate
-  verification and pin cutover are tracked in Smithplates/Smithplates#278.
+  emitted once and conflicting content is rejected. Custom decks using
+  `classpath:python/src/telemetry` resolve the HTTP helpers in this provider.
   Applications configure providers.
 - `rootNamespace` defaults to `generated`. Set `modelsPackageName` to
   override shared model imports. A side's `packageName` changes service imports.

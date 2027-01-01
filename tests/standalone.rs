@@ -170,24 +170,12 @@ fn http_telemetry_assets_are_provider_owned_and_preserve_signal_variants() {
         "_otel_websocket.py",
         "_otel_server.py",
     ] {
-        assert!(
-            asset(&format!("python/src/http/telemetry/{file}")).is_some(),
-            "missing provider telemetry asset {file}"
-        );
+        let bytes = asset(&format!("python/src/http/telemetry/{file}")).unwrap();
+        assert_eq!(asset(&format!("python/src/telemetry/{file}")), Some(bytes));
     }
-    for file in [
-        "_otel.py",
-        "_otel_db.py",
-        "_otel_db_metrics.py",
-        "_otel_http.py",
-        "_otel_websocket.py",
-        "_otel_server.py",
-        "outputs.json",
-    ] {
-        assert!(
-            asset(&format!("python/src/telemetry/{file}")).is_none(),
-            "legacy core telemetry asset {file}"
-        );
+    for file in ["_otel_db.py", "_otel_db_metrics.py"] {
+        assert!(asset(&format!("python/src/telemetry/{file}")).is_none());
+        assert!(asset(&format!("python/src/db/telemetry/{file}")).is_none());
     }
     let directory =
         smithplates_http_core::deck::Directory::Builtin("python/src/http/telemetry".into(), asset);
